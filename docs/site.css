@@ -1,0 +1,59 @@
+/* Site de Coquille : même DA que l'extension (loges nacrées sur bleu des abysses). */
+@font-face {
+  font-family: "Bricolage";
+  src: url("fonts/bricolage.woff2") format("woff2");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+}
+
+:root {
+  --abysse: #121a3a;
+  --abysse-2: #1b2552;
+  --trait: rgb(237 234 245 / 0.14);
+  --nacre: #edeaf5;
+  --nacre-2: #a9aecb;
+  --biffure: #ff7a8a;
+  --ajout: #6ee7c2;
+  --irise: linear-gradient(120deg, #9fe0f5, #c9b6f2 40%, #f5c6da 70%, #f7e2c4);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(70vw 50vw at 85% 0%, rgb(201 182 242 / 0.10), transparent 70%), var(--abysse);
+  color: var(--nacre);
+  font: 400 17px/1.6 "Bricolage", system-ui, sans-serif;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--nacre); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+
+header.top { display: flex; align-items: center; justify-content: space-between; padding-top: 28px; }
+.brand { display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 720; font-stretch: 82%; text-decoration: none; }
+.brand svg { width: 40px; height: 25px; }
+.logo path { stroke: var(--abysse); stroke-width: 0.35; stroke-linejoin: round; }
+
+.btn {
+  display: inline-block; padding: 12px 24px; border-radius: 999px;
+  font-weight: 700; text-decoration: none; transition: background-position 0.4s ease, border-color 0.2s;
+}
+.btn.primary { background: var(--irise); background-size: 200% 100%; color: var(--abysse); }
+.btn.primary:hover { background-position: 100% 0; }
+.btn.ghost { border: 1px solid var(--trait); }
+.btn.ghost:hover { border-color: var(--nacre-2); }
+
+h1, h2 { font-stretch: 78%; letter-spacing: -0.02em; line-height: 1; }
+h1 { margin: 0 0 22px; font-size: clamp(48px, 7.5vw, 104px); font-weight: 760; }
+h2 { margin: 0 0 18px; font-size: clamp(34px, 4.5vw, 56px); font-weight: 740; }
+p { max-width: 60ch; }
+.lead { margin: 0 0 32px; color: var(--nacre-2); font-size: 20px; }
+.muted { color: var(--nacre-2); }
+
+section { padding: clamp(64px, 10vw, 120px) 0 0; }
+footer.bottom { margin-top: clamp(64px, 10vw, 120px); padding: 28px 0 40px; border-top: 1px solid var(--trait); color: var(--nacre-2); font-size: 15px; }
+footer.bottom .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition: none !important; }
+}

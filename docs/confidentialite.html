@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politique de confidentialité de Coquille</title>
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="site.css">
+<style>
+  main { padding-top: clamp(40px, 7vw, 80px); }
+  h1 { font-size: clamp(40px, 6vw, 72px); }
+  h2 { margin-top: 48px; font-size: 28px; font-stretch: 85%; }
+  li { max-width: 62ch; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<header class="top wrap"><a class="brand" href="./">Coquille</a></header>
+<main class="wrap">
+  <h1>Politique de confidentialité</h1>
+  <p class="muted">Dernière mise à jour : 6 décembre 2026.</p>
+  <p>Coquille est une extension de navigateur qui corrige vos textes avec Gemini, l'intelligence artificielle de Google. Cette page explique quelles données sont traitées, par qui, et pourquoi.</p>
+
+  <h2>Ce que Coquille ne fait pas</h2>
+  <ul>
+    <li>Coquille n'a aucun serveur. Le développeur ne reçoit, ne voit et ne stocke aucun de vos textes.</li>
+    <li>Aucune statistique d'usage, aucun pistage, aucune publicité, aucune revente de données.</li>
+    <li>Coquille ne lit pas les pages que vous visitez : elle ne traite que le texte que vous collez dans sa fenêtre.</li>
+  </ul>
+
+  <h2>Les textes que vous corrigez</h2>
+  <p>Quand vous cliquez sur « Corriger », le texte saisi est envoyé directement de votre navigateur à l'API Gemini de Google (generativelanguage.googleapis.com), avec votre clé. Quand vous survolez une correction, le texte et la liste des corrections sont envoyés de la même façon pour obtenir l'explication de la règle.</p>
+  <p>Ces envois sont soumis aux <a href="https://ai.google.dev/gemini-api/terms">conditions de l'API Gemini</a> et à la <a href="https://policies.google.com/privacy">politique de confidentialité de Google</a>. Sur l'offre gratuite, Google peut utiliser les textes envoyés pour améliorer ses produits : n'y soumettez pas de textes confidentiels.</p>
+
+  <h2>Votre clé API</h2>
+  <p>La clé que vous créez sur Google AI Studio est enregistrée dans le stockage local de l'extension, sur votre ordinateur uniquement. Elle n'est envoyée qu'à Google, pour authentifier vos demandes de correction. Vous pouvez la remplacer à tout moment depuis l'icône de clé de l'extension, et la supprimer en désinstallant l'extension.</p>
+  <p>Conseil : n'activez pas la facturation sur le projet Google lié à votre clé. Elle reste ainsi gratuite et ne peut engendrer aucun frais.</p>
+
+  <h2>Autres données locales</h2>
+  <p>Quand le quota gratuit de Google est atteint, l'heure de fin d'attente est enregistrée localement pour afficher le compte à rebours. Rien d'autre n'est conservé.</p>
+
+  <h2>Dons</h2>
+  <p>Le bouton « Soutenir » ouvre une page de don hébergée par un service de paiement tiers. Coquille n'a accès à aucune information de paiement.</p>
+
+  <h2>Contact</h2>
+  <p>Pour toute question : <a href="https://github.com/helljeg/coquille/issues">ouvrir un ticket sur la page du projet</a>.</p>
+</main>
+<footer class="bottom"><div class="wrap"><a href="./">Retour à l'accueil</a></div></footer>
+</body>
+</html>
