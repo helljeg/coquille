@@ -1,47 +1,59 @@
-# Coquille
+<p align="center">
+  <img src="icons/icon128.png" width="96" alt="">
+</p>
 
-Extension de navigateur : on tape un texte, Gemini le corrige en direct. Un panneau montre les fautes biffées et, au survol, la règle appliquée ; un clic sur la phrase corrigée la copie.
+<h1 align="center">Coquille</h1>
 
-## Installer (Chrome / Edge / Brave)
+<p align="center"><strong>Vos fautes, biffées en un clic.</strong><br>
+Une extension de navigateur gratuite qui corrige l'orthographe et la grammaire de vos textes, et vous explique chaque règle.</p>
 
-1. Ouvrir `chrome://extensions` (ou `edge://extensions`).
-2. Activer le **Mode développeur** (en haut à droite).
-3. Cliquer sur **Charger l'extension non empaquetée** et choisir ce dossier `correcteur`.
-4. Épingler l'icône (pièce de puzzle, puis punaise).
+<p align="center">
+  <a href="https://helljeg.github.io/coquille/">Site</a> ·
+  <a href="https://helljeg.github.io/coquille/#soutenir">Soutenir</a> ·
+  <a href="https://github.com/helljeg/coquille/issues">Signaler un problème</a>
+</p>
 
-Pour un ami : lui envoyer le dossier zippé, il le dézippe et suit les mêmes étapes.
+<p align="center">
+  <img src="publication/captures/capture-popup.png" width="720" alt="La fenêtre de Coquille : le texte saisi, les fautes biffées avec leur correction, et la phrase corrigée prête à copier.">
+</p>
 
-## Premier lancement
+## Ce que fait Coquille
 
-À l'installation, un onglet de tutoriel s'ouvre et guide pas à pas pour créer une clé API Gemini gratuite sur Google AI Studio. La clé est vérifiée puis stockée localement. Pour changer de clé : icône de clé dans le popup.
+- **Elle corrige** l'orthographe, la grammaire, la conjugaison et la ponctuation. Collez un texte, appuyez sur Ctrl + Entrée : la phrase corrigée s'écrit en direct.
+- **Elle montre** chaque faute biffée, avec sa correction à côté.
+- **Elle explique** : survolez une correction pour lire la règle qui s'applique.
+- **Elle respecte votre texte** : le sens, le ton et la langue restent les vôtres. Coquille corrige, elle ne reformule pas.
+- Un clic sur le résultat le copie, prêt à coller dans un e-mail ou un message.
 
-## Utilisation
+## L'installer
 
-Taper le texte, cliquer sur **Corriger** (ou Ctrl+Entrée), puis cliquer sur le résultat pour le copier.
+Coquille arrive sur les boutiques de **Chrome**, **Firefox** et **Edge** (en cours de validation). Les liens d'installation seront sur le [site](https://helljeg.github.io/coquille/) dès leur publication.
 
-## Fichiers
+Au premier lancement, un tutoriel pas à pas vous aide à créer votre clé Gemini gratuite sur Google AI Studio. Comptez deux minutes. Aucune carte bancaire n'est demandée.
 
-- `manifest.json` : déclaration de l'extension (Manifest V3)
-- `background.js` : ouvre le tutoriel à l'installation
-- `popup.html` / `popup.js` : le correcteur
-- `tuto.html` / `tuto.css` / `tuto.js` : le tutoriel de la clé API (aussi accessible via « Options » de l'extension)
-- `style.css` : couleurs, police, champs et boutons communs
-- `gemini.js` : seul fichier qui parle à l'IA (modèle, prompt, streaming, erreurs)
-- `diff.js` : comparaison mot à mot pour afficher ce qui a été corrigé
-- `fonts/`, `icons/` : police Bricolage Grotesque (licence OFL) et icônes du logo (spirale d'or)
-- `test.js` : auto-test sans réseau, à lancer avec `node test.js`
-- `bench.js` : mesure de la latence Gemini (`$env:GEMINI_API_KEY = "..."` puis `node bench.js`)
-- `build.js` : fabrique le zip pour les boutiques (`node build.js` → `dist/`), après tests et contrôle Firefox
-- `docs/` : site de présentation et politique de confidentialité (GitHub Pages)
-- `publication/` : fiche boutique, guide de publication, captures 1280 × 800
+<p align="center">
+  <img src="publication/captures/capture-tuto.png" width="720" alt="Le tutoriel qui guide la création de la clé Gemini, étape par étape.">
+</p>
 
-## Navigateurs
+## Gratuit, et sans rien en échange
 
-Chrome 121+, Edge, Brave, Opera, Vivaldi et Firefox 140+ avec le même code. Tester dans Firefox :
-`npx.cmd --yes web-ext@8 run --source-dir .`
+Coquille utilise Gemini, l'intelligence artificielle de Google, avec **votre propre clé gratuite**. Il n'y a ni abonnement, ni compte à créer, ni publicité.
 
-## Publier
+Quand la limite gratuite de Google est atteinte, Coquille vous prévient et affiche un compte à rebours avant de pouvoir réessayer.
 
-Voir `publication/fiche-boutique.md`.
+## Vos textes restent à vous
 
-Après une modification : bouton ⟳ de l'extension dans `chrome://extensions`.
+- Coquille n'a **aucun serveur** : vos textes vont directement de votre navigateur à Google, et nulle part ailleurs.
+- Votre clé est enregistrée **sur votre ordinateur uniquement**.
+- Aucune statistique, aucun pistage, aucune publicité.
+- Sur l'offre gratuite de Google, les textes envoyés peuvent servir à améliorer ses modèles : évitez d'y soumettre des textes confidentiels.
+
+Détails : [politique de confidentialité](https://helljeg.github.io/coquille/confidentialite.html).
+
+## Soutenir le projet
+
+Coquille est développée sur mon temps libre et restera gratuite. Si elle vous fait gagner du temps, [un petit don](https://ko-fi.com/helljeg) aide à la maintenir. Vous pouvez aussi la noter sur la boutique de votre navigateur ou en parler autour de vous.
+
+Une faute mal corrigée ou une idée ? [Ouvrez un ticket](https://github.com/helljeg/coquille/issues).
+
+<sub>Gemini est une marque de Google. Coquille n'est pas affiliée à Google.</sub>

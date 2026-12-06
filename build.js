@@ -1,5 +1,5 @@
 // Fabrique le zip à envoyer aux boutiques (Chrome Web Store, Edge Add-ons, Firefox AMO) : node build.js
-// Le même zip sert aux trois. Il exclut tout ce qui ne sert qu'au développement.
+// Un zip pour Chrome et Firefox, un second pour Edge. Ils excluent tout ce qui ne sert qu'au développement.
 const { execSync } = require("child_process");
 const fs = require("fs");
 
@@ -18,3 +18,15 @@ run("node test.js");
 run(`npx --yes web-ext@8 lint --source-dir . --ignore-files ${ignore}`);
 run(`npx --yes web-ext@8 build --source-dir . --artifacts-dir dist --ignore-files ${ignore} --filename coquille-${version}.zip --overwrite-dest`);
 console.log(`Prêt : dist/coquille-${version}.zip`);
+
+// Edge refuse background.scripts (exigé par Firefox) : copie sans ce champ ni les réglages Firefox.
+const skip = ignore.split(" ").concat(".claude");
+fs.rmSync("dist/edge", { recursive: true, force: true });
+for (const f of fs.readdirSync(".")) if (!skip.includes(f)) fs.cpSync(f, `dist/edge/${f}`, { recursive: true });
+const edge = JSON.parse(manifest);
+delete edge.background.scripts;
+delete edge.browser_specific_settings;
+fs.writeFileSync("dist/edge/manifest.json", JSON.stringify(edge, null, 2));
+run(`npx --yes web-ext@8 build --source-dir dist/edge --artifacts-dir dist --filename coquille-${version}-edge.zip --overwrite-dest`);
+fs.rmSync("dist/edge", { recursive: true });
+console.log(`Prêt pour Edge : dist/coquille-${version}-edge.zip`);

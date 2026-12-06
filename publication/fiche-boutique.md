@@ -58,7 +58,7 @@ Onglet **Pratiques de confidentialité** :
 ## Microsoft Edge Add-ons (gratuit)
 
 Inscription : https://partner.microsoft.com/dashboard/microsoftedge
-Même zip, mêmes textes. Demande aussi l'URL de la politique de confidentialité.
+Zip **`dist/coquille-<version>-edge.zip`** (Edge refuse `background.scripts`, que `build.js` retire de ce zip), mêmes textes. Logo 300×300 : `publication/captures/logo-300.png`. Demande aussi l'URL de la politique de confidentialité.
 
 ## Firefox AMO (gratuit)
 
