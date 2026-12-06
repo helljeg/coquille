@@ -1,0 +1,79 @@
+/* Coquille : loges nacrées sur bleu des abysses. Partagé par le popup et le tutoriel. */
+@font-face {
+  font-family: "Bricolage";
+  src: url("fonts/bricolage.woff2") format("woff2");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+}
+
+:root {
+  --abysse: #121a3a;
+  --abysse-2: #1b2552;
+  --fond: #0f1633;
+  --trait: rgb(237 234 245 / 0.14);
+  --nacre: #edeaf5;
+  --nacre-2: #a9aecb;
+  --biffure: #ff7a8a;
+  --ajout: #6ee7c2;
+  --irise: linear-gradient(120deg, #9fe0f5, #c9b6f2 40%, #f5c6da 70%, #f7e2c4);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--abysse);
+  color: var(--nacre);
+  font: 400 14px/1.5 "Bricolage", system-ui, sans-serif;
+  font-optical-sizing: auto;
+}
+
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--nacre); outline-offset: 2px; }
+
+.field {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--trait);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.04);
+}
+.field::placeholder { color: var(--nacre-2); }
+.field:focus {
+  outline: none;
+  border-color: transparent;
+  background: linear-gradient(var(--abysse), var(--abysse)) padding-box, var(--irise) border-box;
+}
+
+.primary {
+  padding: 9px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--irise);
+  background-size: 200% 100%;
+  color: var(--abysse);
+  font-weight: 700;
+  transition: background-position 0.4s ease;
+}
+.primary:hover { background-position: 100% 0; }
+.primary:disabled { opacity: 0.5; cursor: progress; }
+
+.ghost {
+  padding: 9px 18px;
+  border: 1px solid var(--trait);
+  border-radius: 999px;
+  background: none;
+}
+.ghost:hover { border-color: var(--nacre-2); }
+.ghost:disabled { opacity: 0.35; cursor: default; }
+
+.status { min-height: 21px; font-size: 12.5px; color: var(--nacre-2); }
+.status.error { color: var(--biffure); }
+
+/* Le logo : les loges du nautile en quarts de disque (carrés de Fibonacci), un ton de nacre chacune.
+   --o = centre du quart de disque, --i = rang de la loge (pour décaler les animations). */
+.logo { display: block; overflow: visible; }
+.logo path { stroke: var(--abysse); stroke-width: 0.35; stroke-linejoin: round; transform-box: view-box; transform-origin: var(--o); }

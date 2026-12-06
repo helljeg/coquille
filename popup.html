@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Coquille</title>
+<!-- Ouvre la connexion à Gemini dès l'ouverture du popup, pendant que l'on tape. -->
+<link rel="preconnect" href="https://generativelanguage.googleapis.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { width: 360px; padding: 14px 16px 12px; }
+
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  header .logo { width: 34px; height: 21px; }
+  .name { flex: 1; font-size: 18px; font-weight: 720; font-stretch: 82%; letter-spacing: -0.01em; }
+  .icon-btn {
+    display: grid; place-items: center; width: 32px; height: 32px;
+    border: 1px solid var(--trait); border-radius: 50%; background: none;
+  }
+  .icon-btn:hover { border-color: var(--nacre-2); }
+  .icon-btn svg { width: 16px; height: 16px; fill: none; stroke: var(--nacre); stroke-width: 1.8; stroke-linecap: round; }
+
+  /* Pendant la correction, les loges s'allument tour à tour, de la plus grande à la plus petite. */
+  .busy .logo path { animation: pulse 1.1s calc(var(--i) * 0.1s) ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.3; } }
+
+  textarea.field { display: block; height: 96px; resize: vertical; line-height: 1.45; }
+  .row { display: flex; align-items: center; justify-content: space-between; margin: 10px 0 12px; }
+  kbd { padding: 1px 7px; border: 1px solid var(--trait); border-radius: 6px; font: inherit; font-size: 12px; color: var(--nacre-2); }
+
+  #output {
+    position: relative; min-height: 84px; padding: 14px 16px;
+    border-radius: 18px; background: var(--abysse-2);
+    font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; cursor: copy;
+  }
+  #output:empty::before { content: "La phrase corrigée apparaîtra ici. Cliquez dessus pour la copier."; color: var(--nacre-2); font-size: 13.5px; }
+  #output.copied { animation: copie 0.7s ease-out; }
+  @keyframes copie { from { box-shadow: 0 0 0 2px #c9b6f2, 0 0 24px #c9b6f266; } to { box-shadow: 0 0 0 2px transparent; } }
+
+  /* Panneau intermédiaire : apparaît à la correction, montre ce qui a changé et pourquoi. */
+  #review {
+    margin-bottom: 10px; padding: 12px 14px;
+    border: 1px solid var(--trait); border-radius: 14px;
+    line-height: 1.6; animation: deplie 0.3s ease-out;
+  }
+  #changes { white-space: pre-wrap; overflow-wrap: anywhere; }
+  @keyframes deplie { from { opacity: 0; transform: translateY(-6px); } }
+  #review.loading #changes { color: var(--nacre-2); animation: pulse 1.1s ease-in-out infinite; }
+  .change { all: unset; border-radius: 4px; cursor: help; }
+  .change:hover, .change.active { background: rgb(255 255 255 / 0.08); }
+  .change:focus-visible { outline: 2px solid var(--nacre); outline-offset: 1px; }
+  #why { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--trait); color: var(--nacre-2); font-size: 12.5px; line-height: 1.45; }
+
+  /* Quota atteint : avertissement, compte à rebours et barre qui se vide jusqu'au prochain essai. */
+  #quota {
+    margin-bottom: 10px; padding: 12px 14px; border-radius: 14px;
+    border: 1px solid rgb(255 122 138 / 0.35); background: rgb(255 122 138 / 0.08);
+    animation: deplie 0.3s ease-out;
+  }
+  #quota p { margin: 0; }
+  #quotaTitle { color: var(--biffure); font-weight: 650; }
+  #quota #quotaText { margin-top: 2px; color: var(--nacre-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+  #quota .track { height: 3px; margin-top: 10px; border-radius: 3px; background: var(--trait); overflow: hidden; }
+  #quotaBar { display: block; height: 100%; background: var(--biffure); transform-origin: left; animation: vide linear forwards; }
+  @keyframes vide { to { transform: scaleX(0); } }
+  #fix:disabled { font-variant-numeric: tabular-nums; }
+
+  /* Les fautes sont biffées, les corrections soulignées. */
+  del {
+    color: var(--biffure); text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 58% / 0 1.5px;
+    animation: biffe 0.35s 0.1s ease-out forwards;
+  }
+  del + ins { margin-left: 0.25em; }
+  ins {
+    text-decoration: none;
+    background: linear-gradient(var(--ajout), var(--ajout)) no-repeat 0 100% / 0 2px;
+    animation: souligne 0.35s 0.4s ease-out forwards;
+  }
+  @keyframes biffe { to { background-size: 100% 1.5px; } }
+  @keyframes souligne { to { background-size: 100% 2px; } }
+
+  footer { margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--trait); }
+  footer a { display: inline-flex; align-items: center; gap: 6px; color: var(--nacre-2); font-size: 12.5px; text-decoration: none; }
+  footer a:hover { color: var(--nacre); }
+  footer svg { width: 14px; height: 14px; fill: none; stroke: #f5c6da; stroke-width: 2; stroke-linejoin: round; }
+
+  #nokey { padding: 18px 4px 8px; text-align: center; }
+  #nokey p { margin: 0 auto 16px; max-width: 30ch; color: var(--nacre-2); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .busy .logo path, #review, #review.loading #changes, #output.copied, #quota { animation: none; }
+    #quota .track { display: none; }
+    del { animation: none; background-size: 100% 1.5px; }
+    ins { animation: none; background-size: 100% 2px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="logo" viewBox="0 0 21 13" aria-hidden="true">
+    <path style="--o: 13px 13px; --i: 0" fill="#9fe0f5" d="M13 13H0A13 13 0 0 1 13 0Z"/>
+    <path style="--o: 13px 8px; --i: 1" fill="#b9c6f4" d="M13 8V0A8 8 0 0 1 21 8Z"/>
+    <path style="--o: 16px 8px; --i: 2" fill="#c9b6f2" d="M16 8H21A5 5 0 0 1 16 13Z"/>
+    <path style="--o: 16px 10px; --i: 3" fill="#f5c6da" d="M16 10V13A3 3 0 0 1 13 10Z"/>
+    <path style="--o: 15px 10px; --i: 4" fill="#f7e2c4" d="M15 10H13A2 2 0 0 1 15 8Z"/>
+    <path style="--o: 15px 9px; --i: 5" fill="#edeaf5" d="M15 9V8A1 1 0 0 1 16 9Z"/>
+  </svg>
+  <span class="name">Coquille</span>
+  <button class="icon-btn" id="settings" title="Changer de clé API" aria-label="Changer de clé API">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M14 9l2 2"/></svg>
+  </button>
+</header>
+
+<section id="main" hidden>
+  <textarea class="field" id="input" placeholder="Tapez ou collez votre texte…" aria-label="Texte à corriger"></textarea>
+  <div class="row">
+    <button class="primary" id="fix">Corriger</button>
+    <kbd>Ctrl + Entrée</kbd>
+  </div>
+  <div id="quota" hidden>
+    <p id="quotaTitle" role="alert"></p>
+    <p id="quotaText"></p>
+    <div class="track"><span id="quotaBar"></span></div>
+  </div>
+  <section id="review" aria-label="Corrections" hidden>
+    <div id="changes"></div>
+    <p id="why" aria-live="polite" hidden></p>
+  </section>
+  <div id="output" tabindex="0" role="button" aria-label="Texte corrigé, cliquer pour copier"></div>
+  <div class="status" id="status" role="status"></div>
+  <footer>
+    <a data-soutien target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+      Soutenir Coquille
+    </a>
+  </footer>
+</section>
+
+<section id="nokey" hidden>
+  <p>Coquille a besoin d'une clé Gemini gratuite pour corriger vos textes.</p>
+  <button class="primary" id="setup">Configurer ma clé</button>
+</section>
+
+<script src="gemini.js"></script>
+<script src="diff.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

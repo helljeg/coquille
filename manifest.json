@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Coquille",
+  "version": "1.0.0",
+  "description": "Corrige l'orthographe et la grammaire de vos textes avec Gemini, en un clic. Gratuit, avec votre propre clé.",
+  "homepage_url": "https://helljeg.github.io/coquille/",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Coquille",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "background": { "service_worker": "background.js", "scripts": ["background.js"] },
+  "options_page": "tuto.html",
+  "permissions": ["storage"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*"],
+  "minimum_chrome_version": "121",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "coquille@coquille-extension",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["personalCommunications", "authenticationInfo"] }
+    },
+    "gecko_android": { "strict_min_version": "142.0" }
+  }
+}
