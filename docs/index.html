@@ -12,21 +12,76 @@
   .stores { display: flex; flex-wrap: wrap; gap: 10px; }
   .stores .note { width: 100%; margin: 6px 0 0; font-size: 14px; }
 
-  /* La démonstration : les fautes se biffent une à une, les corrections se soulignent. */
-  .demo { padding: 22px 24px; border-radius: 24px; background: var(--abysse-2); font-size: 19px; line-height: 1.75; }
-  .demo .label { margin: 0 0 10px; color: var(--nacre-2); font-size: 14px; }
-  .demo del, .demo ins { text-decoration: none; background-repeat: no-repeat; }
-  .demo del {
-    color: var(--biffure); background-image: linear-gradient(currentColor, currentColor);
-    background-position: 0 58%; background-size: 0 2px; animation: biffe 0.4s calc(0.8s + var(--i) * 0.45s) ease-out forwards;
+  /* La démonstration : une copie de la fenêtre de l'extension, jouée en boucle par le script en bas de page. */
+  .demo { position: relative; }
+  .app {
+    position: relative; overflow: hidden; padding: 18px 20px 16px; border: 1px solid var(--trait); border-radius: 26px;
+    background: var(--abysse); box-shadow: 0 40px 90px rgb(5 8 25 / 0.55); font-size: 15px; line-height: 1.5;
   }
-  .demo ins {
-    margin-left: 0.25em; opacity: 0; background-image: linear-gradient(var(--ajout), var(--ajout));
-    background-position: 0 100%; background-size: 100% 2px; animation: pose 0.4s calc(1.05s + var(--i) * 0.45s) ease-out forwards;
+  .app-top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 18px; font-weight: 720; font-stretch: 82%; }
+  .app-top .logo { width: 34px; height: 21px; }
+  .app.busy .logo path { animation: pulse 1.1s calc(var(--i) * 0.1s) ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.3; } }
+  .d-field {
+    min-height: calc(3em + 26px); padding: 12px 14px; border: 1px solid var(--trait); border-radius: 14px;
+    background: rgb(255 255 255 / 0.04);
   }
-  @keyframes biffe { to { background-size: 100% 2px; } }
-  @keyframes pose { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; } }
-  .demo .why { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--trait); color: var(--nacre-2); font-size: 15px; }
+  .d-field.focus { border-color: transparent; background: linear-gradient(var(--abysse), var(--abysse)) padding-box, var(--irise) border-box; }
+  .d-text:empty::before { content: "Tapez ou collez votre texte…"; color: var(--nacre-2); }
+  .d-field.focus .d-text:empty::before { content: none; }
+  .caret { display: inline-block; width: 1.5px; height: 1.1em; margin-left: 1px; vertical-align: -0.18em; background: var(--nacre); opacity: 0; }
+  .d-field.focus .caret { opacity: 1; animation: clignote 1s step-end infinite; }
+  @keyframes clignote { 50% { opacity: 0; } }
+  .d-row { display: flex; align-items: center; justify-content: space-between; margin: 12px 0; }
+  .d-btn {
+    padding: 8px 20px; border-radius: 999px; background: var(--irise); background-size: 200% 100%;
+    color: var(--abysse); font-size: 14px; font-weight: 700; transition: transform 0.15s, background-position 0.4s;
+  }
+  .d-btn.press { transform: scale(0.93); background-position: 100% 0; }
+  kbd { padding: 1px 7px; border: 1px solid var(--trait); border-radius: 6px; color: var(--nacre-2); font: inherit; font-size: 12px; }
+  .d-review {
+    margin-bottom: 10px; padding: 12px 14px; border: 1px solid var(--trait); border-radius: 14px; line-height: 1.6;
+    opacity: 0; transform: translateY(-6px); transition: opacity 0.35s, transform 0.35s;
+  }
+  .d-review.show { opacity: 1; transform: none; }
+  .d-review del, .d-review ins { text-decoration: none; background-repeat: no-repeat; }
+  .d-review del { color: var(--biffure); background-image: linear-gradient(currentColor, currentColor); background-position: 0 58%; background-size: 0 1.5px; }
+  .d-review ins { margin-left: 0.25em; background-image: linear-gradient(var(--ajout), var(--ajout)); background-position: 0 100%; background-size: 0 2px; }
+  .d-review.show del { animation: biffe 0.35s calc(0.15s + var(--i) * 0.12s) ease-out forwards; }
+  .d-review.show ins { animation: souligne 0.35s calc(0.45s + var(--i) * 0.12s) ease-out forwards; }
+  @keyframes biffe { to { background-size: 100% 1.5px; } }
+  @keyframes souligne { to { background-size: 100% 2px; } }
+  .chg { border-radius: 4px; transition: background 0.2s; }
+  .chg.active { background: rgb(255 255 255 / 0.1); }
+  .d-why { min-height: calc(4.35em + 9px); margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--trait); color: var(--nacre-2); font-size: 13px; line-height: 1.45; }
+  .d-why.in { animation: apparait 0.3s ease-out; }
+  @keyframes apparait { from { opacity: 0; transform: translateY(3px); } }
+  .d-out { min-height: calc(3em + 28px); padding: 14px 16px; border-radius: 18px; background: var(--abysse-2); }
+  .d-out:empty::before { content: "La phrase corrigée apparaîtra ici."; color: var(--nacre-2); font-size: 13.5px; }
+  .d-out.copied { animation: copie 0.7s ease-out; }
+  @keyframes copie { from { box-shadow: 0 0 0 2px #c9b6f2, 0 0 24px #c9b6f266; } to { box-shadow: 0 0 0 2px transparent; } }
+  .d-status { min-height: 1.5em; margin: 8px 0 0; color: var(--nacre-2); font-size: 12.5px; }
+
+  /* Fin de boucle : le contenu se dissout pendant qu'un reflet nacré traverse la fenêtre. */
+  .app > :not(.app-top) { transition: opacity 0.5s, filter 0.5s; }
+  .app.fin > :not(.app-top) { opacity: 0; filter: blur(6px); }
+  .app::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-110%);
+    background: linear-gradient(105deg, transparent 30%, rgb(201 182 242 / 0.22) 45%, rgb(159 224 245 / 0.22) 55%, transparent 70%);
+  }
+  .app.fin::after { transform: translateX(110%); transition: transform 1.1s ease-in-out; }
+
+  .cursor { position: absolute; top: 0; left: 0; z-index: 2; pointer-events: none; transition: transform 0.9s cubic-bezier(0.6, 0, 0.3, 1), opacity 0.4s; }
+  .cursor svg { display: block; width: 22px; height: 22px; filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.5)); transition: transform 0.12s; transform-origin: 0 0; }
+  .cursor.down svg { transform: scale(0.82); }
+  .cursor.hide { opacity: 0; }
+  .ripple { position: absolute; z-index: 1; width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 2px solid #c9b6f2; border-radius: 50%; pointer-events: none; animation: onde 0.5s ease-out forwards; }
+  @keyframes onde { from { transform: scale(0.3); } to { transform: scale(1.4); opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .d-review del { background-size: 100% 1.5px; }
+    .d-review ins { background-size: 100% 2px; }
+  }
 
   .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 36px 0 0; padding: 0; list-style: none; counter-reset: etape; }
   .steps li { counter-increment: etape; }
@@ -71,10 +126,23 @@
         <p class="note muted">Disponible sur Microsoft Edge. Chrome, Brave, Opera, Vivaldi et Firefox suivront.</p>
       </div>
     </div>
-    <div class="demo" aria-label="Exemple : « je suis aller au marcher » devient « Je suis allé au marché. »">
-      <p class="label">Corrections</p>
-      <div aria-hidden="true"><del style="--i: 0">je</del><ins style="--i: 0">Je</ins> suis <del style="--i: 1">aller</del><ins style="--i: 1">allé</ins> au <del style="--i: 2">marcher</del><ins style="--i: 2">marché</ins> hier et j'ai <del style="--i: 3">acheter</del><ins style="--i: 3">acheté</ins> des <del style="--i: 4">pomme.</del><ins style="--i: 4">pommes.</ins></div>
-      <p class="why">aller → allé : participe passé employé avec l'auxiliaire être.</p>
+    <div class="demo" role="img" aria-label="Démonstration : on tape « je suis aller au marcher hier et j'ai acheter des pomme. », on clique sur Corriger, Coquille biffe les fautes, explique la règle au survol, puis le texte corrigé est copié d'un clic.">
+      <div class="app" aria-hidden="true">
+        <div class="app-top">
+          <svg class="logo" viewBox="0 0 21 13">
+            <path style="--i: 0" fill="#9fe0f5" d="M13 13H0A13 13 0 0 1 13 0Z"/><path style="--i: 1" fill="#b9c6f4" d="M13 8V0A8 8 0 0 1 21 8Z"/><path style="--i: 2" fill="#c9b6f2" d="M16 8H21A5 5 0 0 1 16 13Z"/><path style="--i: 3" fill="#f5c6da" d="M16 10V13A3 3 0 0 1 13 10Z"/><path style="--i: 4" fill="#f7e2c4" d="M15 10H13A2 2 0 0 1 15 8Z"/><path style="--i: 5" fill="#edeaf5" d="M15 9V8A1 1 0 0 1 16 9Z"/>
+          </svg>
+          Coquille
+        </div>
+        <div class="d-field"><span class="d-text"></span><span class="caret"></span></div>
+        <div class="d-row"><span class="d-btn">Corriger</span><kbd>Ctrl + Entrée</kbd></div>
+        <div class="d-review"><div class="d-changes"></div><p class="d-why"></p></div>
+        <div class="d-out"></div>
+        <p class="d-status"></p>
+      </div>
+      <div class="cursor hide" aria-hidden="true">
+        <svg viewBox="0 0 22 22"><path d="M2 1.5v16.2l4.3-4.1 2.9 6.6 2.9-1.3-2.9-6.5H15z" fill="#edeaf5" stroke="#121a3a" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </div>
     </div>
   </div>
 
@@ -117,6 +185,101 @@
     <span>Gemini est une marque de Google. Coquille n'est pas affiliée à Google.</span>
   </div>
 </footer>
+
+<script>
+// Démonstration en boucle : la souris tape le texte, lance la correction, survole deux fautes, copie, puis tout recommence.
+(() => {
+  const demo = document.querySelector(".demo");
+  const $ = (s) => demo.querySelector(s);
+  const app = $(".app"), field = $(".d-field"), text = $(".d-text"), btn = $(".d-btn"), review = $(".d-review");
+  const why = $(".d-why"), out = $(".d-out"), status = $(".d-status"), cursor = $(".cursor");
+
+  const TYPED = "je suis aller au marcher hier et j'ai acheter des pomme.";
+  const FIXED = "Je suis allé au marché hier et j'ai acheté des pommes.";
+  const PARTS = [["je", "Je"], " suis ", ["aller", "allé"], " au ", ["marcher", "marché"], " hier et j'ai ", ["acheter", "acheté"], " des ", ["pomme.", "pommes."]];
+  const WHY = {
+    1: "aller → allé : après l'auxiliaire « être », on emploie le participe passé, pas l'infinitif.",
+    4: "pomme. → pommes. : après « des », le nom se met au pluriel.",
+  };
+  const HINT = "Survolez une correction pour comprendre la règle.";
+
+  const changes = [];
+  for (const p of PARTS) {
+    if (typeof p === "string") { $(".d-changes").append(p); continue; }
+    const span = document.createElement("span"), del = document.createElement("del"), ins = document.createElement("ins");
+    span.className = "chg";
+    del.textContent = p[0]; ins.textContent = p[1];
+    del.style.setProperty("--i", changes.length); ins.style.setProperty("--i", changes.length);
+    span.append(del, ins);
+    $(".d-changes").append(span);
+    changes.push(span);
+  }
+
+  const showWhy = (t) => { why.textContent = t; why.classList.remove("in"); void why.offsetWidth; why.classList.add("in"); };
+
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    text.textContent = TYPED; out.textContent = FIXED;
+    review.classList.add("show"); changes[1].classList.add("active"); why.textContent = WHY[1];
+    return;
+  }
+
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  let x = 0, y = 0;
+  const place = (px, py) => { x = px; y = py; cursor.style.transform = `translate(${x}px, ${y}px)`; };
+  async function move(el, fx = 0.5, fy = 0.5) {
+    const d = demo.getBoundingClientRect(), r = el.getBoundingClientRect();
+    place(r.left - d.left + r.width * fx, r.top - d.top + r.height * fy);
+    await wait(950);
+  }
+  async function click() {
+    const ring = document.createElement("span");
+    ring.className = "ripple"; ring.style.left = x + "px"; ring.style.top = y + "px";
+    demo.append(ring); setTimeout(() => ring.remove(), 600);
+    cursor.classList.add("down"); await wait(140); cursor.classList.remove("down");
+  }
+
+  async function play() {
+    // Remise à zéro sous le voile de la transition, puis le contenu réapparaît.
+    text.textContent = ""; out.textContent = ""; status.textContent = ""; why.textContent = HINT;
+    review.classList.remove("show"); out.classList.remove("copied");
+    cursor.style.transition = "none";
+    place(demo.offsetWidth * 0.85, demo.offsetHeight * 0.95);
+    void cursor.offsetWidth; cursor.style.transition = "";
+    app.classList.remove("fin");
+    await wait(600);
+    cursor.classList.remove("hide");
+
+    await move(field, 0.25, 0.4); await click();
+    field.classList.add("focus");
+    for (const ch of TYPED) { text.textContent += ch; await wait(ch === " " ? 90 : 35 + Math.random() * 50); }
+    await wait(350);
+
+    await move(btn); btn.classList.add("press"); await click(); btn.classList.remove("press");
+    field.classList.remove("focus"); app.classList.add("busy");
+    await wait(700);
+    review.classList.add("show");
+    for (let i = 3; i < FIXED.length + 3; i += 3) { out.textContent = FIXED.slice(0, i); await wait(45); }
+    app.classList.remove("busy");
+    await wait(900);
+
+    for (const i of [1, 4]) {
+      await move(changes[i]);
+      changes[i].classList.add("active"); showWhy(WHY[i]);
+      await wait(2600);
+      changes[i].classList.remove("active");
+    }
+
+    await move(out, 0.6, 0.5); await click();
+    out.classList.add("copied"); showWhy(HINT); status.textContent = "Copié dans le presse-papiers.";
+    await wait(2000);
+
+    cursor.classList.add("hide"); app.classList.add("fin");
+    await wait(1200);
+  }
+
+  document.fonts.ready.then(async () => { for (;;) await play(); });
+})();
+</script>
 
 </body>
 </html>
