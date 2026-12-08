@@ -3,57 +3,24 @@
 <head>
 <meta charset="utf-8">
 <title>Captures boutique</title>
-<!-- Mise en scène 1280×800 pour les fiches boutique. À ouvrir via le serveur de prévisualisation (Gemini simulé) :
-     captures.html?vue=popup | ?vue=tuto | ?vue=quota -->
+<!-- Mise en scène 1280×800 pour les fiches boutique, ouverte comme page de l'extension (vrais chrome.*, Gemini simulé) :
+     chrome-extension://<id>/publication/captures.html?vue=popup | bilan | tuto
+     La langue suit celle du navigateur. Les captures se fabriquent avec coquille-maquette/captures-boutique.js. -->
 <link rel="stylesheet" href="../style.css">
 <style>
   body { width: 1280px; height: 800px; overflow: hidden; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 64px; padding: 0 96px;
     background: radial-gradient(900px 700px at 80% 50%, rgb(201 182 242 / 0.16), transparent 70%), var(--abysse); }
-  h1 { margin: 0 0 20px; font-size: 76px; font-weight: 760; font-stretch: 75%; line-height: 0.95; letter-spacing: -0.02em; }
+  h1 { margin: 0 0 20px; font-size: 76px; font-weight: 760; font-stretch: 75%; line-height: 0.95; letter-spacing: -0.02em; text-wrap: balance; }
   p { max-width: 30ch; margin: 0; color: var(--nacre-2); font-size: 24px; line-height: 1.45; }
   iframe { display: block; border: 0; border-radius: 16px; box-shadow: 0 30px 80px rgb(0 0 0 / 0.45); background: var(--abysse); }
-  .tuto { grid-template-columns: 1fr; padding: 0; }
-  .tuto iframe { width: 1280px; height: 800px; border-radius: 0; box-shadow: none; }
+  .win { overflow: hidden; border: 1px solid var(--trait); border-radius: 14px; box-shadow: 0 30px 80px rgb(0 0 0 / 0.45); background: var(--abysse); }
+  .win .bar { display: flex; justify-content: space-between; padding: 8px 14px; background: rgb(255 255 255 / 0.07); color: var(--nacre-2); font-size: 13px; }
+  .win .bar b { color: var(--nacre); font-weight: 650; }
+  .full { grid-template-columns: 1fr; padding: 0; }
+  .full iframe { width: 1280px; height: 800px; border-radius: 0; box-shadow: none; }
 </style>
 </head>
 <body>
-<script>
-  const vue = new URLSearchParams(location.search).get("vue") || "popup";
-  localStorage.setItem("apiKey", JSON.stringify("cle-de-demonstration"));
-  localStorage.removeItem("quota");
-  const textes = {
-    popup: ["Vos fautes, biffées en un clic.", "Chaque correction est montrée, et la règle expliquée au survol."],
-    quota: ["Clair, même quand ça coince.", "Quota gratuit atteint ? Un compte à rebours indique quand réessayer."],
-  };
-  const frame = document.createElement("iframe");
-  if (vue === "tuto") {
-    document.body.className = "tuto";
-    frame.src = "../tuto.html";
-  } else {
-    document.body.innerHTML = `<div><h1>${textes[vue][0]}</h1><p>${textes[vue][1]}</p></div>`;
-    frame.src = "../popup.html";
-    frame.style.cssText = "width: 392px; height: 520px";
-  }
-  document.body.append(frame);
-
-  // Pilote le popup : saisie, correction, puis survol d'une correction (ou quota).
-  frame.onload = () => {
-    // Chrome sans fenêtre fige le temps des animations : on les affiche directement dans leur état final.
-    frame.contentDocument.head.insertAdjacentHTML("beforeend",
-      "<style>:not(#quotaBar), *::before { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; }</style>");
-    if (vue === "tuto") return ["next", "next"].forEach((id) => frame.contentDocument.getElementById(id).click()); // étape 3
-
-    const w = frame.contentWindow, d = frame.contentDocument;
-    if (vue === "quota") localStorage.setItem("fake429", "42s");
-    else localStorage.removeItem("fake429");
-    setTimeout(() => {
-      d.getElementById("input").value = "je suis aller au marcher hier et j'ai acheter des pomme pour mes enfant qui adore sa.";
-      d.getElementById("fix").click();
-    }, 300);
-    if (vue === "popup") setTimeout(() => {
-      d.querySelectorAll(".change")[1]?.dispatchEvent(new w.MouseEvent("mouseover", { bubbles: true }));
-    }, 2600);
-  };
-</script>
+<script src="captures.js"></script>
 </body>
 </html>

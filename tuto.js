@@ -14,7 +14,7 @@ function go(i, moveFocus = true) {
     if (k === current) d.setAttribute("aria-current", "step");
     else d.removeAttribute("aria-current");
   });
-  $("count").textContent = `Étape ${current + 1} sur ${steps.length}`;
+  $("count").textContent = t("tutoCount", current + 1, steps.length);
   $("prev").disabled = current === 0;
   $("next").hidden = current === steps.length - 1;
   if (moveFocus) steps[current].querySelector(current === steps.length - 1 ? "input" : "h2").focus();
@@ -32,9 +32,9 @@ function setStatus(msg, isError = false) {
 
 async function save() {
   const key = $("key").value.trim();
-  if (!key) return setStatus("Collez d'abord votre clé.", true);
+  if (!key) return setStatus(t("tutoPasteFirst"), true);
   $("save").disabled = true;
-  setStatus("Vérification auprès de Google…");
+  setStatus(t("tutoChecking"));
   try {
     await checkKey(key);
     await chrome.storage.local.set({ apiKey: key });
@@ -54,6 +54,6 @@ $("key").addEventListener("paste", () => setTimeout(save)); // la valeur collée
 $("close").addEventListener("click", () => chrome.tabs.getCurrent((tab) => chrome.tabs.remove(tab.id)));
 
 // Le bouton Soutenir mène à la page du site : la plateforme de dons peut changer sans republier l'extension.
-document.querySelectorAll("[data-soutien]").forEach((a) => { a.href = chrome.runtime.getManifest().homepage_url + "#soutenir"; });
+document.querySelectorAll("[data-soutien]").forEach((a) => { a.href = chrome.runtime.getManifest().homepage_url + t("supportPage"); });
 
 go(location.hash === "#coller" ? steps.length - 1 : 0, location.hash === "#coller");

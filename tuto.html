@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Configurer Coquille</title>
+<title data-i18n="tutoTitle"></title>
 <link rel="icon" href="icons/icon32.png">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="tuto.css">
@@ -20,34 +20,34 @@
     <path style="--o: 15px 10px; --i: 4" fill="#f7e2c4" d="M15 10H13A2 2 0 0 1 15 8Z"/>
     <path style="--o: 15px 9px; --i: 5" fill="#edeaf5" d="M15 9V8A1 1 0 0 1 16 9Z"/>
   </svg>
-    <h1>Branchez Coquille sur Gemini</h1>
-    <p>Coquille corrige vos textes grâce à Gemini, l'IA de Google. Il lui faut une clé personnelle&nbsp;: c'est gratuit, sans carte bancaire, et cela prend deux minutes.</p>
+    <h1 data-i18n="tutoHeading"></h1>
+    <p data-i18n="tutoIntro"></p>
   </div>
 
   <div class="panel">
     <div id="wizard">
-      <ol class="progress" aria-label="Étapes">
-        <li><button aria-label="Étape 1&nbsp;: ouvrir Google AI Studio"></button></li>
-        <li><button aria-label="Étape 2&nbsp;: se connecter"></button></li>
-        <li><button aria-label="Étape 3&nbsp;: créer la clé"></button></li>
-        <li><button aria-label="Étape 4&nbsp;: copier la clé"></button></li>
-        <li><button aria-label="Étape 5&nbsp;: coller la clé"></button></li>
+      <ol class="progress" data-i18n-aria-label="tutoSteps">
+        <li><button data-i18n-aria-label="tutoDot1"></button></li>
+        <li><button data-i18n-aria-label="tutoDot2"></button></li>
+        <li><button data-i18n-aria-label="tutoDot3"></button></li>
+        <li><button data-i18n-aria-label="tutoDot4"></button></li>
+        <li><button data-i18n-aria-label="tutoDot5"></button></li>
       </ol>
       <p class="count" id="count"></p>
 
       <section class="step" data-step>
-        <h2 tabindex="-1">Ouvrez Google AI Studio</h2>
-        <p>C'est le site de Google où l'on crée les clés Gemini. Il s'ouvre dans un nouvel onglet&nbsp;: gardez celui-ci ouvert et revenez-y à chaque étape.</p>
+        <h2 tabindex="-1" data-i18n="tutoStep1Title"></h2>
+        <p data-i18n="tutoStep1Text"></p>
         <div class="mock" aria-hidden="true">
           <div class="url"><span>aistudio.google.com/apikey</span></div>
           <div class="line"></div><div class="line short"></div><div class="line"></div>
         </div>
-        <a class="primary" id="open" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Ouvrir Google AI Studio</a>
+        <a class="primary" id="open" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" data-i18n="tutoOpen"></a>
       </section>
 
       <section class="step" data-step hidden>
-        <h2 tabindex="-1">Connectez-vous</h2>
-        <p>Choisissez votre compte Google habituel. À la première visite, Google vous demande aussi d'accepter ses conditions d'utilisation.</p>
+        <h2 tabindex="-1" data-i18n="tutoStep2Title"></h2>
+        <p data-i18n="tutoStep2Text"></p>
         <div class="mock" style="--tx: 50%; --ty: 40px" aria-hidden="true">
           <div class="account target"><i>A</i><div class="line"></div></div>
           <div class="account second"><i>B</i><div class="line short"></div></div>
@@ -57,8 +57,8 @@
       </section>
 
       <section class="step" data-step hidden>
-        <h2 tabindex="-1">Créez la clé</h2>
-        <p>Cliquez sur «&nbsp;Create API key&nbsp;» (ou «&nbsp;Créer une clé API&nbsp;»). Si Google vous demande de choisir un projet, gardez celui qu'il propose.</p>
+        <h2 tabindex="-1" data-i18n="tutoStep3Title"></h2>
+        <p data-i18n="tutoStep3Text"></p>
         <div class="mock" style="--tx: calc(100% - 64px); --ty: 32px" aria-hidden="true">
           <div class="studio">
             <aside><div class="line"></div><div class="line"></div><div class="line short"></div></aside>
@@ -73,8 +73,8 @@
       </section>
 
       <section class="step" data-step hidden>
-        <h2 tabindex="-1">Copiez la clé</h2>
-        <p>La nouvelle clé apparaît&nbsp;: une longue suite de lettres et de chiffres. Cliquez sur l'icône de copie à côté d'elle.</p>
+        <h2 tabindex="-1" data-i18n="tutoStep4Title"></h2>
+        <p data-i18n="tutoStep4Text"></p>
         <div class="mock" style="--tx: calc(100% - 50px); --ty: 84px" aria-hidden="true">
           <div class="keyrow">
             <code>AQ.••••••••••••••••</code>
@@ -87,35 +87,36 @@
       </section>
 
       <section class="step" data-step hidden>
-        <h2 tabindex="-1">Collez-la ici</h2>
-        <p>Coquille la vérifie auprès de Google, puis l'enregistre sur cet ordinateur uniquement.</p>
+        <h2 tabindex="-1" data-i18n="tutoStep5Title"></h2>
+        <p data-i18n="tutoStep5Text"></p>
         <form class="keyform" id="keyform">
-          <input class="field" id="key" type="password" placeholder="Collez votre clé (Ctrl + V)" autocomplete="off" spellcheck="false" aria-label="Clé API Gemini">
-          <button class="primary" id="save">Vérifier et enregistrer</button>
+          <input class="field" id="key" type="password" data-i18n-placeholder="tutoKeyPlaceholder" autocomplete="off" spellcheck="false" data-i18n-aria-label="tutoKeyLabel">
+          <button class="primary" id="save" data-i18n="tutoSave"></button>
         </form>
         <div class="status" id="status" role="status"></div>
-        <p class="note">Offre gratuite&nbsp;: quelques centaines de corrections par jour. Sur cette offre, Google peut utiliser les textes envoyés pour améliorer ses modèles&nbsp;: évitez les textes confidentiels. N'activez pas la facturation sur votre projet Google&nbsp;: la clé reste gratuite et ne peut rien vous coûter, même si elle était dérobée.</p>
+        <p class="note" data-i18n="tutoFreeNote"></p>
       </section>
 
       <nav class="steps">
-        <button class="ghost" id="prev">Précédent</button>
-        <button class="ghost" id="next">Suivant</button>
+        <button class="ghost" id="prev" data-i18n="tutoPrev"></button>
+        <button class="ghost" id="next" data-i18n="tutoNext"></button>
       </nav>
     </div>
 
     <section id="done" hidden>
-      <h2 tabindex="-1">C'est prêt.</h2>
-      <p>Cliquez sur l'icône Coquille dans la barre d'outils du navigateur pour corriger un texte.</p>
-      <p class="note">Vous ne la voyez pas&nbsp;? Cliquez sur l'icône en forme de pièce de puzzle, puis sur la punaise à côté de Coquille.</p>
+      <h2 tabindex="-1" data-i18n="tutoDoneTitle"></h2>
+      <p data-i18n="tutoDoneText"></p>
+      <p class="note" data-i18n="tutoDonePin"></p>
       <div class="actions">
-        <button class="primary" id="close">Fermer cet onglet</button>
-        <a class="ghost" data-soutien target="_blank" rel="noopener">Soutenir Coquille</a>
+        <button class="primary" id="close" data-i18n="tutoClose"></button>
+        <a class="ghost" data-soutien target="_blank" rel="noopener" data-i18n="support"></a>
       </div>
-      <p class="note">Coquille est gratuite et sans publicité. Si elle vous rend service, un petit don aide à la faire vivre.</p>
+      <p class="note" data-i18n="tutoDonate"></p>
     </section>
   </div>
 
 </main>
+<script src="i18n.js"></script>
 <script src="gemini.js"></script>
 <script src="tuto.js"></script>
 </body>

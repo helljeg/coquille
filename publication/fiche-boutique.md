@@ -1,76 +1,140 @@
 # Coquille : fiche boutique et guide de publication
 
-Tout ce qu'il faut copier-coller dans les trois boutiques. Le même zip sert partout : `node build.js` puis `dist/coquille-1.0.0.zip`.
+Tout ce qu'il faut copier-coller dans les trois boutiques pour la **version 1.3.0**.
+Zips : `node build.js` fabrique un zip par boutique, chacun avec le manifest qu'elle attend (aucun avertissement) : `dist/coquille-1.3.0.zip` (Chrome), `dist/coquille-1.3.0-firefox.zip` (Firefox) et `dist/coquille-1.3.0-edge.zip` (Edge).
 
-## Avant de publier (à faire une fois)
+## Ce qui change avec la 1.3 (à lire avant d'envoyer)
 
-1. Créer le dépôt GitHub `coquille`, y pousser ce dossier, activer **GitHub Pages** (Settings → Pages → branche `main`, dossier `/docs`).
-2. Créer la page de dons (Ko-fi recommandé, voir plus bas).
-3. Remplacer tous les `REMPLACER` :
-   - `manifest.json` → `homepage_url` = adresse GitHub Pages (ex. `https://pseudo.github.io/coquille/`)
-   - `docs/index.html` → liens des boutiques (après publication), lien Ko-fi, lien GitHub
-   - `docs/confidentialite.html` → lien GitHub (contact)
-4. `node build.js` : refuse de fabriquer le zip tant qu'un `REMPLACER` reste dans le manifest.
+- **Chrome et Edge passent directement de la 1.0 à la 1.3** : les 1.1 et 1.2 n'ont jamais été envoyées. Les notes de version ci-dessous annoncent donc tout (1.1, 1.2 et 1.3).
+- **Mode Reformulation** : un interrupteur Correction / Reformulation en haut de la fenêtre, puis un second pour le ton : Professionnel (par défaut) ou Décontracté. Les changements de style sont surlignés, ni expliqués ni comptés dans le bilan. C'est dit dans l'extension (sous l'interrupteur), sur le site et dans la description ci-dessous (la phrase « ne les reformule pas » a été remplacée).
+- **Fenêtre détachée** : bouton en haut à droite du popup. Une seule fenêtre à la fois, taille bornée (pas de plein écran), position retenue. Option propre à la fenêtre (décochée par défaut) : « Vider la saisie quand je quitte la fenêtre ».
+- **Aucune nouvelle permission** (`chrome.windows.create` n'en demande pas) : la mise à jour s'installe sans avertissement.
+- **Captures refaites** (`node C:\Claude WorkSpace\coquille-maquette\captures-boutique.js`) : cinq par langue, dont deux nouvelles, `capture-reformulation.png` et `capture-fenetre.png`. Remplacez toutes les anciennes captures dans les fiches.
 
-## Textes de la fiche (identiques sur les trois boutiques)
+## Ce qui changeait avec la 1.2
+
+- **La fiche existe maintenant en deux langues.** Le manifest a `default_locale: "en"` : l'anglais devient la langue par défaut de l'extension (et de la fiche, selon la boutique). Ajoutez la fiche française comme traduction, avec les textes ci-dessous.
+- **Nouvelles captures** dans `publication/captures/fr/` et `publication/captures/en/` (1280 × 800, plus la vignette 440 × 280). Elles se refont avec `node C:\Claude WorkSpace\coquille-maquette\captures-boutique.js`.
+- **Aucune nouvelle permission** : la mise à jour s'installe sans avertissement chez les utilisateurs actuels.
+- La 1.1 n'ayant jamais été envoyée, les nouveautés à annoncer sont celles de la 1.1 (bilan, clic droit, Alt + C, brouillon, copie automatique) et de la 1.2 (anglais, consigne plus sûre).
+
+## Fiche en français
 
 **Nom** : Coquille
 
-**Résumé court** (132 caractères max) :
-> Corrige l'orthographe et la grammaire de vos textes avec Gemini, montre chaque faute et explique la règle. Gratuit, sans compte.
+**Résumé court** (132 caractères max, 126 ici) :
+> Corrige l'orthographe et la grammaire avec Gemini, explique chaque règle et fait le bilan de vos fautes. Gratuit, sans compte.
 
 **Description** :
 > Coquille corrige vos textes en un clic : orthographe, grammaire, conjugaison et ponctuation.
 >
-> • Collez un texte, appuyez sur Ctrl + Entrée : la phrase corrigée s'écrit en direct.
+> • Collez un texte, appuyez sur Ctrl + Entrée : la phrase corrigée s'écrit en direct, et elle est copiée d'office.
 > • Chaque faute est biffée et sa correction soulignée. Survolez-la pour comprendre la règle.
-> • Cliquez sur le résultat pour le copier.
-> • Le sens, le ton et la langue de votre texte sont respectés : Coquille corrige, elle ne reformule pas.
+> • Clic droit sur un texte sélectionné, ou Alt + C : Coquille s'ouvre sans copier-coller.
+> • « Mon bilan » compte les règles que vous enfreignez le plus souvent et vous les réexplique, avec vos propres exemples.
+> • Mode Reformulation : un interrupteur, et Coquille réécrit vos phrases plus clairement, en gardant votre sens, dans le ton de votre choix : professionnel ou décontracté. Les changements de style sont surlignés, mais ni expliqués ni comptés dans le bilan.
+> • Détachez Coquille dans sa propre fenêtre pour la garder sous la main : elle ne se ferme plus quand vous cliquez ailleurs.
 >
 > Gratuit, avec votre propre clé
 > Coquille utilise Gemini, l'IA de Google, avec une clé gratuite que vous créez en deux minutes. Un tutoriel pas à pas vous guide à l'installation. Aucune carte bancaire.
 >
+> Bon à savoir
+> L'interface est en français et en anglais. Coquille corrige aussi d'autres langues, mais ses explications et son bilan sont pensés pour le français et l'anglais.
+> Coquille corrige vos textes sans les traduire, et ne les reformule que si vous activez le mode Reformulation.
+> Coquille s'appuie sur une IA, qui peut se tromper ou laisser passer une faute : relisez avant d'envoyer un texte important.
+>
 > Respect de la vie privée
-> Coquille n'a pas de serveur : vos textes vont directement de votre navigateur à Google. Votre clé reste sur votre ordinateur. Aucune statistique, aucun pistage, aucune publicité.
+> Coquille n'a pas de serveur : vos textes vont directement de votre navigateur à Google. Votre clé, votre bilan et votre historique restent sur votre ordinateur. Aucune statistique, aucun pistage, aucune publicité.
 > Sur l'offre gratuite de Google, les textes envoyés peuvent servir à améliorer ses modèles : évitez les textes confidentiels.
 >
 > Gemini est une marque de Google. Coquille n'est pas affiliée à Google.
 
+**Notes de version** (si la boutique les demande) :
+> Nouveau : le mode Reformulation (interrupteur Correction / Reformulation, ton professionnel ou décontracté) et la fenêtre détachée, pour garder Coquille sous la main. Coquille parle aussi anglais : l'interface suit la langue du navigateur. Et aussi : la page « Mon bilan », le clic droit « Corriger avec Coquille », le raccourci Alt + C, le brouillon gardé et la copie automatique. Les demandes écrites dans un texte (« traduis… ») sont désormais corrigées, jamais exécutées.
+
+**Captures** : `publication/captures/fr/` — `capture-popup.png`, `capture-reformulation.png`, `capture-fenetre.png`, `capture-bilan.png`, `capture-tuto.png` · **Vignette** : `vignette-440x280.png`
+**Site** : https://helljeg.github.io/coquille/ · **Confidentialité** : https://helljeg.github.io/coquille/confidentialite.html
+
+## Store listing in English
+
+**Name**: Coquille
+
+**Short description** (132 characters max, 115 here):
+> Fix spelling and grammar with Gemini, see every rule explained and track your recurring mistakes. Free, no account.
+
+**Description**:
+> Coquille corrects your texts in one click: spelling, grammar, verb forms and punctuation.
+>
+> • Paste a text and press Ctrl + Enter: the corrected text appears live and is copied automatically.
+> • Every mistake is struck out and its correction underlined. Hover over it to understand the rule.
+> • Right-click selected text, or press Alt + C: Coquille opens without any copy-pasting.
+> • “My progress” counts the rules you break most often and explains them again, with your own examples.
+> • Rewrite mode: flip a switch and Coquille rewrites your sentences more clearly, keeping your meaning, in the tone you choose: professional or casual. Style changes are highlighted, but not explained or counted in your progress.
+> • Open Coquille in its own window to keep it at hand: it no longer closes when you click elsewhere.
+>
+> Free, with your own key
+> Coquille uses Gemini, Google's AI, with a free key you create in two minutes. A step-by-step tutorial guides you after installing. No credit card.
+>
+> Good to know
+> The interface is in English and French. Coquille also corrects other languages, but its explanations and progress tips are designed for English and French.
+> Coquille corrects your texts without translating them, and only rewrites them if you turn on Rewrite mode.
+> Coquille relies on an AI, which can make mistakes or miss one: reread before sending an important text.
+>
+> Privacy
+> Coquille has no server: your texts go straight from your browser to Google. Your key, progress and history stay on your computer. No analytics, no tracking, no ads.
+> On Google's free tier, the texts you send may be used to improve its models: avoid confidential texts.
+>
+> Gemini is a trademark of Google. Coquille is not affiliated with Google.
+
+**Release notes** (if asked):
+> New: Rewrite mode (a Correct / Rewrite switch, with a professional or casual tone) and a separate window to keep Coquille at hand. Coquille also speaks English: the interface follows your browser's language. Also new: the “My progress” page, the “Correct with Coquille” right-click menu, the Alt + C shortcut, a saved draft and automatic copy. Requests written inside a text (“translate…”) are now corrected, never carried out.
+
+**Screenshots**: `publication/captures/en/` — `capture-popup.png`, `capture-reformulation.png`, `capture-fenetre.png`, `capture-bilan.png`, `capture-tuto.png` · **Promo tile**: `vignette-440x280.png`
+**Website**: https://helljeg.github.io/coquille/en/ · **Privacy policy**: https://helljeg.github.io/coquille/en/privacy.html
+
+## Réglages communs
+
 **Catégorie** : Productivité (Chrome / Edge), « Outils de productivité » ou « Langue » (Firefox)
-**Langue** : français
-**Captures** : `publication/captures/` (1280 × 800) — popup, tutoriel, quota
-**Icône** : `icons/icon128.png`
-**Site** : adresse GitHub Pages · **Politique de confidentialité** : `…/confidentialite.html`
+**Icône** : `icons/icon128.png` · **Logo 300 × 300 (Edge)** : `publication/captures/logo-300.png`
 
-## Chrome Web Store (5 $ une fois)
+## Chrome Web Store
 
-Inscription : https://chrome.google.com/webstore/devconsole
+Tableau de bord : https://chrome.google.com/webstore/devconsole
 
-Onglet **Pratiques de confidentialité** :
-- **Objectif unique** : « Corriger l'orthographe et la grammaire d'un texte saisi par l'utilisateur, à l'aide de l'API Gemini. »
-- **Justification `storage`** : « Enregistrer localement la clé API Gemini de l'utilisateur et l'heure de fin d'attente quand le quota gratuit est atteint. »
-- **Justification de l'autorisation d'hôte `generativelanguage.googleapis.com`** : « Envoyer le texte à corriger à l'API Gemini de Google, seul service utilisé par l'extension. »
-- **Code distant** : Non, aucun code distant.
-- **Données traitées** : cocher « Communications personnelles » (le texte saisi) et « Informations d'authentification » (la clé API, transmise uniquement à Google).
-- Cocher les trois certifications (pas de vente, pas d'usage sans rapport avec la fonction, pas d'évaluation de solvabilité).
-- URL de la politique de confidentialité : `…/confidentialite.html`
+1. **Package** → « Importer un nouveau package » : `dist/coquille-1.3.0.zip`.
+2. **Fiche Play Store** : en haut, le menu de langue montre l'anglais (langue par défaut) ; remplissez-le avec la fiche anglaise et ses captures. Ajoutez ensuite le français (« Ajouter une langue ») avec la fiche française et ses captures.
+3. **Pratiques de confidentialité** (à mettre à jour) :
+   - **Objectif unique** : « Corriger l'orthographe et la grammaire d'un texte saisi par l'utilisateur, à l'aide de l'API Gemini. »
+   - **Justification `storage`** : « Enregistrer localement la clé API Gemini, le brouillon, les réglages, le bilan des fautes et l'historique des 20 dernières corrections, sur l'ordinateur de l'utilisateur uniquement. »
+   - **Justification `contextMenus`** : « Ajouter l'entrée « Corriger avec Coquille » au clic droit sur un texte sélectionné. »
+   - **Justification de l'autorisation d'hôte `generativelanguage.googleapis.com`** : « Envoyer le texte à corriger à l'API Gemini de Google, seul service utilisé par l'extension. »
+   - **Code distant** : Non. **Données traitées** : « Communications personnelles » et « Informations d'authentification ».
+4. Envoyer pour examen.
 
-## Microsoft Edge Add-ons (gratuit)
+## Microsoft Edge Add-ons
 
-Inscription : https://partner.microsoft.com/dashboard/microsoftedge
-Zip **`dist/coquille-<version>-edge.zip`** (Edge refuse `background.scripts`, que `build.js` retire de ce zip), mêmes textes. Logo 300×300 : `publication/captures/logo-300.png`. Demande aussi l'URL de la politique de confidentialité.
+Tableau de bord : https://partner.microsoft.com/dashboard/microsoftedge
 
-## Firefox AMO (gratuit)
+1. **Packages** : `dist/coquille-1.3.0-edge.zip` (Edge refuse `background.scripts`, que `build.js` retire de ce zip).
+2. **Store listings** : renseignez **English** et **Français** (« Manage languages » si l'une manque), avec les textes, captures et logo 300 × 300.
+3. Publier.
 
-Inscription : https://addons.mozilla.org/developers/
-- Envoyer le zip, choisir « Sur ce site » (listed).
-- Le manifest déclare déjà les données transmises (`personalCommunications`, `authenticationInfo`) : Firefox affiche un consentement à l'installation.
-- AMO peut demander le code source : il est lisible tel quel (pas de minification), répondre « non ».
-- Champ **URL de contribution** (dons) : AMO n'accepte qu'une liste fermée de plateformes. Vérifier dans le formulaire si Ko-fi y figure, sinon utiliser PayPal ou laisser vide (le lien du site suffit).
+## Firefox AMO
+
+Tableau de bord : https://addons.mozilla.org/developers/
+
+1. « Envoyer une nouvelle version » : `dist/coquille-1.3.0-firefox.zip` (sans `background.service_worker`, que Firefox signalait par un avertissement). AMO peut demander le code source : il est lisible tel quel, répondre « non ».
+2. **Modifier la fiche** : le sélecteur de langue en haut de la fiche permet de remplir l'anglais et le français.
+3. Si AMO signale un changement de langue par défaut (fr → en), vérifiez dans les réglages de la fiche que la langue par défaut est bien l'anglais, puis complétez le français.
+4. Le manifest déclare déjà les données transmises (`personalCommunications`, `authenticationInfo`).
+
+## Après validation
+
+- Mettre les liens des boutiques sur le site, **dans les deux pages** (`docs/index.html` et `docs/en/index.html`) : la page anglaise est une copie, elle ne suit pas la française toute seule.
+- Copier le site (`docs/`, y compris `docs/en/`) dans `coquille-github` et l'envoyer sur GitHub, avec le README.
 
 ## Dons : comment ça fonctionne
 
-- L'extension ne gère **aucun paiement** : le lien « Soutenir Coquille » (popup et fin du tutoriel) ouvre la section `#soutenir` du site, qui renvoie vers la plateforme de dons. Changer de plateforme = modifier le site, sans republier l'extension.
-- **Ko-fi** (recommandé) : 0 % de commission sur les dons ponctuels (seuls les frais PayPal/Stripe s'appliquent), le donateur paie par carte ou PayPal sans compte.
-- Alternatives : **Liberapay** (association, dons récurrents), **GitHub Sponsors** (0 % de commission), **Buy Me a Coffee** (5 %).
-- Fiscalité (France) : des dons reçus à titre personnel pour un logiciel sont en principe des revenus à déclarer, et ne donnent pas de réduction d'impôt au donateur. À vérifier selon votre situation.
+- L'extension ne gère **aucun paiement** : le lien « Soutenir Coquille » ouvre la section `#soutenir` du site (`en/#support` en anglais), qui renvoie vers la plateforme de dons.
+- **Ko-fi** : 0 % de commission sur les dons ponctuels (seuls les frais PayPal/Stripe s'appliquent).
+- Fiscalité (France) : des dons reçus à titre personnel pour un logiciel sont en principe des revenus à déclarer. À vérifier selon votre situation.

@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coquille, le correcteur d'orthographe en un clic</title>
-<meta name="description" content="Extension gratuite pour Chrome, Edge et Firefox : corrige l'orthographe et la grammaire de vos textes avec Gemini, et explique chaque règle.">
+<meta name="description" content="Extension gratuite pour Chrome, Edge et Firefox : corrige l'orthographe et la grammaire de vos textes avec Gemini, explique chaque règle et fait le bilan de vos fautes récurrentes.">
 <link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="site.css">
+<link rel="alternate" hreflang="fr" href="https://helljeg.github.io/coquille/">
+<link rel="alternate" hreflang="en" href="https://helljeg.github.io/coquille/en/">
 <style>
   .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding-top: clamp(48px, 8vw, 96px); }
   .stores { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -96,9 +98,97 @@
   #soutenir .box { display: grid; grid-template-columns: minmax(0, 3fr) auto; gap: 32px; align-items: center; padding: clamp(28px, 4vw, 48px); border-radius: 28px; background: var(--abysse-2); }
   #soutenir p { margin: 0 0 8px; }
 
+  .d-name { flex: 1; }
+  .d-icon { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--trait); border-radius: 50%; }
+  .d-icon svg { width: 15px; height: 15px; fill: none; stroke: var(--nacre); stroke-width: 1.8; stroke-linecap: round; }
+  .d-actions { display: flex; gap: 8px; }
+  .d-ghost { padding: 8px 14px; border: 1px solid var(--trait); border-radius: 999px; color: var(--nacre-2); font-size: 14px; }
+
+  /* Mon bilan : maquette de la page, les barres se remplissent quand la section arrive à l'écran. */
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .kicker { display: inline-block; margin-bottom: 14px; padding: 4px 12px; border-radius: 999px; background: var(--irise); color: var(--abysse); font-size: 14px; font-weight: 700; }
+  .checks { margin: 24px 0 0; padding: 0; list-style: none; }
+  .checks li { position: relative; max-width: 52ch; margin-bottom: 12px; padding-left: 30px; }
+  .checks li::before { content: ""; position: absolute; left: 4px; top: 0.45em; width: 12px; height: 7px; border-left: 2px solid var(--ajout); border-bottom: 2px solid var(--ajout); transform: rotate(-45deg); }
+  #bilan { align-items: start; } /* la maquette change de hauteur quand une règle se déplie : le texte ne doit pas bouger */
+  .bilan-demo { position: relative; }
+  .bilan-mock {
+    position: relative; overflow: hidden; padding: 22px 26px 18px; border: 1px solid var(--trait); border-radius: 26px;
+    background: var(--abysse-2); box-shadow: 0 40px 90px rgb(5 8 25 / 0.55); font-size: 15px;
+  }
+  .b-periods { display: inline-flex; gap: 2px; margin-bottom: 14px; padding: 3px; border: 1px solid var(--trait); border-radius: 999px; font-size: 13px; }
+  .b-periods span { padding: 4px 12px; border-radius: 999px; color: var(--nacre-2); transition: background 0.25s, color 0.25s, transform 0.15s; }
+  .b-periods .on { background: var(--nacre); color: var(--abysse); font-weight: 650; }
+  .b-periods .press { transform: scale(0.92); }
+  /* Fin de boucle : même reflet nacré que la démonstration du haut. */
+  .bilan-mock > * { transition: opacity 0.5s, filter 0.5s; }
+  .bilan-mock.fin > * { opacity: 0; filter: blur(6px); }
+  .bilan-mock::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-110%);
+    background: linear-gradient(105deg, transparent 30%, rgb(201 182 242 / 0.22) 45%, rgb(159 224 245 / 0.22) 55%, transparent 70%);
+  }
+  .bilan-mock.fin::after { transform: translateX(110%); transition: transform 1.1s ease-in-out; }
+  .b-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+  .b-tile { padding: 12px 14px; border-radius: 14px; background: var(--abysse); }
+  .b-tile b { display: block; font-size: 28px; font-weight: 720; font-stretch: 80%; line-height: 1.1; }
+  .b-tile span { color: var(--nacre-2); font-size: 13px; }
+  .b-title { margin: 0 0 8px; font-size: 19px; font-weight: 700; font-stretch: 85%; }
+  .b-rule {
+    display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 2em; align-items: center; gap: 12px;
+    margin: 0 -8px; padding: 9px 8px; border-top: 1px solid var(--trait); border-radius: 8px; font-size: 14px; transition: background 0.2s;
+  }
+  .b-name { white-space: nowrap; }
+  .bilan-mock.reset .b-bar, .bilan-mock.reset .b-detail, .bilan-mock.reset .b-name::before { transition: none; }
+  .b-rule.hover { background: rgb(255 255 255 / 0.06); }
+  .b-name { display: flex; align-items: center; gap: 8px; }
+  .b-name::before {
+    content: ""; flex: none; width: 6px; height: 6px; border-right: 2px solid var(--nacre-2); border-bottom: 2px solid var(--nacre-2);
+    transform: rotate(-45deg); transition: transform 0.25s;
+  }
+  .b-rule.open .b-name::before { transform: rotate(45deg); }
+  .b-rule .n { color: var(--nacre-2); text-align: right; font-variant-numeric: tabular-nums; }
+  .b-bar { height: 9px; border-radius: 0 4px 4px 0; background: #c9b6f2; transform: scaleX(0); transform-origin: left; transition: transform 0.9s calc(var(--i) * 0.1s) cubic-bezier(.2, .8, .2, 1); }
+  .bilan-mock.vu .b-bar { transform: scaleX(var(--w, 0)); }
+  /* Détail dépliable : la hauteur passe de 0 à son contenu (grille 0fr → 1fr). */
+  .b-detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s cubic-bezier(.2, .8, .2, 1); }
+  .b-detail.open { grid-template-rows: 1fr; }
+  .b-detail > div { overflow: hidden; padding-left: 14px; color: var(--nacre-2); font-size: 14px; line-height: 1.5; }
+  .b-detail p { margin: 2px 0 0; }
+  .b-detail .b-ex:last-child { margin-bottom: 12px; }
+  .b-detail strong { color: var(--nacre); }
+  .b-ex { display: inline-block; margin: 8px 6px 0 0; padding: 3px 11px; border: 1px solid var(--trait); border-radius: 999px; color: var(--nacre); }
+  .b-ex del { color: var(--biffure); }
+  .b-ex ins { margin-left: 0.25em; text-decoration-color: var(--ajout); text-underline-offset: 3px; }
+
+  /* Partout où vous écrivez : quatre usages, chacun avec sa petite illustration. */
+  .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
+  .feature { padding: 26px 28px; border-radius: 24px; background: var(--abysse-2); }
+  .feature h3 { margin: 18px 0 6px; font-size: 22px; font-stretch: 85%; }
+  .feature p { margin: 0; color: var(--nacre-2); }
+  .menu-mock { display: inline-grid; min-width: 250px; padding: 6px; border: 1px solid var(--trait); border-radius: 12px; background: var(--abysse); font-size: 14px; }
+  .menu-mock span { padding: 6px 12px; border-radius: 7px; color: var(--nacre-2); }
+  .menu-mock .on { background: rgb(201 182 242 / 0.18); color: var(--nacre); }
+  .keys { display: flex; align-items: center; gap: 8px; min-height: 76px; color: var(--nacre-2); font-size: 22px; }
+  .keys kbd { padding: 10px 16px; border-radius: 12px; border-bottom-width: 3px; color: var(--nacre); font-size: 20px; font-weight: 650; }
+  .pill-mock { display: inline-flex; align-items: center; gap: 10px; min-height: 76px; }
+  .pill-mock span { padding: 10px 16px; border-radius: 16px; background: var(--abysse); font-size: 15px; }
+  .pill-mock .glow { box-shadow: 0 0 0 2px #c9b6f2, 0 0 24px #c9b6f266; }
+  .settings-mock { display: grid; gap: 10px; margin-top: 16px; padding: 22px 26px; border: 1px solid var(--trait); border-radius: 24px; }
+  .settings-mock .head { display: flex; align-items: center; gap: 6px; color: var(--nacre-2); font-size: 15px; }
+  .settings-mock .head svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; transform: rotate(90deg); }
+  .settings-mock .opt { display: flex; align-items: center; gap: 10px; font-size: 16px; }
+  .settings-mock .box { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: #c9b6f2; }
+  .settings-mock .box::after { content: ""; width: 8px; height: 4px; margin-top: -2px; border-left: 2px solid var(--abysse); border-bottom: 2px solid var(--abysse); transform: rotate(-45deg); }
+  .settings-mock p { margin: 4px 0 0; color: var(--nacre-2); font-size: 15px; }
+
   @media (max-width: 820px) {
-    .hero, #soutenir .box { grid-template-columns: 1fr; }
-    .steps { grid-template-columns: 1fr; }
+    .hero, #soutenir .box, .split { grid-template-columns: 1fr; }
+    .steps, .features { grid-template-columns: 1fr; }
+    .b-rule { grid-template-columns: minmax(0, 1fr) 2.2em; }
+    .b-rule .b-bar { grid-column: 1 / -1; grid-row: 2; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .b-bar { transform: scaleX(var(--w, 0)); }
   }
 </style>
 </head>
@@ -111,6 +201,7 @@
     </svg>
     Coquille
   </a>
+  <a class="lang" href="en/" hreflang="en" lang="en">English</a>
   <a class="btn ghost" href="#soutenir">Soutenir</a>
 </header>
 
@@ -133,10 +224,14 @@
           <svg class="logo" viewBox="0 0 21 13">
             <path style="--i: 0" fill="#9fe0f5" d="M13 13H0A13 13 0 0 1 13 0Z"/><path style="--i: 1" fill="#b9c6f4" d="M13 8V0A8 8 0 0 1 21 8Z"/><path style="--i: 2" fill="#c9b6f2" d="M16 8H21A5 5 0 0 1 16 13Z"/><path style="--i: 3" fill="#f5c6da" d="M16 10V13A3 3 0 0 1 13 10Z"/><path style="--i: 4" fill="#f7e2c4" d="M15 10H13A2 2 0 0 1 15 8Z"/><path style="--i: 5" fill="#edeaf5" d="M15 9V8A1 1 0 0 1 16 9Z"/>
           </svg>
-          Coquille
+          <span class="d-name">Coquille</span>
+          <span class="d-icon"><svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V5M19 20v-6"/></svg></span>
+          <span class="d-icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M14 9l2 2"/></svg></span>
+          <span class="d-icon"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg></span>
         </div>
+        <div class="d-mode"><span class="on">Correction</span><i class="d-switch"></i><span>Reformulation</span></div>
         <div class="d-field"><span class="d-text"></span><span class="caret"></span></div>
-        <div class="d-row"><span class="d-btn">Corriger</span><kbd>Ctrl + Entrée</kbd></div>
+        <div class="d-row"><span class="d-actions"><span class="d-btn">Corriger</span><span class="d-ghost">Effacer</span></span><kbd>Ctrl + Entrée</kbd></div>
         <div class="d-review"><div class="d-changes"></div><p class="d-why"></p></div>
         <div class="d-out"></div>
         <p class="d-status"></p>
@@ -147,13 +242,185 @@
     </div>
   </div>
 
+  <section id="reformulation" class="split">
+    <div>
+      <span class="kicker">Nouveau</span>
+      <h2>Corriger, ou reformuler.</h2>
+      <p class="lead">Par défaut, Coquille corrige vos fautes sans toucher à vos phrases. Basculez le switch : elle les réécrit plus clairement, dans le ton de votre choix.</p>
+      <ul class="checks">
+        <li><strong>Professionnel</strong> : poli et précis, comme un mail de travail.</li>
+        <li><strong>Décontracté</strong> : simple et chaleureux, comme un message à un proche. Toujours sans faute.</li>
+        <li>Votre sens, vos informations, vos retours à la ligne et votre tutoiement ou vouvoiement sont gardés.</li>
+        <li>Les changements de style sont surlignés, mais ni expliqués ni comptés dans votre bilan : ce ne sont pas des fautes.</li>
+      </ul>
+    </div>
+    <div class="demo r-demo" role="img" aria-label="Démonstration : on bascule de Correction à Reformulation, Coquille réécrit un message en ton professionnel, puis en ton décontracté."
+      data-pro='[["salut, je voulais te dire","Je t&#39;informe"]," que la réunion ",["elle est décalé a","est reportée à"]," jeudi. ",["tu peux","Pourrais-tu"]," me confirmer si ",["sa te va","cela te convient"]," ?"]'
+      data-casual='[["salut,","Salut,"]," je voulais te dire que la réunion ",["elle est décalé a","est décalée à"]," jeudi. ",["tu peux","Peux-tu"]," me confirmer si ",["sa te va","cela te convient"]," ?"]'>
+      <div class="app" aria-hidden="true">
+        <div class="app-top">
+          <svg class="logo" viewBox="0 0 21 13">
+            <path style="--i: 0" fill="#9fe0f5" d="M13 13H0A13 13 0 0 1 13 0Z"/><path style="--i: 1" fill="#b9c6f4" d="M13 8V0A8 8 0 0 1 21 8Z"/><path style="--i: 2" fill="#c9b6f2" d="M16 8H21A5 5 0 0 1 16 13Z"/><path style="--i: 3" fill="#f5c6da" d="M16 10V13A3 3 0 0 1 13 10Z"/><path style="--i: 4" fill="#f7e2c4" d="M15 10H13A2 2 0 0 1 15 8Z"/><path style="--i: 5" fill="#edeaf5" d="M15 9V8A1 1 0 0 1 16 9Z"/>
+          </svg>
+          <span class="d-name">Coquille</span>
+          <span class="d-icon"><svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V5M19 20v-6"/></svg></span>
+          <span class="d-icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M14 9l2 2"/></svg></span>
+          <span class="d-icon"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg></span>
+        </div>
+        <div class="d-mode"><span class="on">Correction</span><i class="d-switch"></i><span>Reformulation</span></div>
+        <div class="d-more"><div>
+          <div class="d-mode d-tone"><span class="on">Professionnel</span><i class="d-switch"></i><span>Décontracté</span></div>
+          <p class="d-note">Coquille réécrit vos phrases dans le ton choisi. Les changements sont surlignés, sans explication de règle, et ne comptent pas dans votre bilan.</p>
+        </div></div>
+        <div class="d-field"><span class="d-text">salut, je voulais te dire que la réunion elle est décalé a jeudi. tu peux me confirmer si sa te va ?</span></div>
+        <div class="d-row"><span class="d-actions"><span class="d-btn" data-fix="Corriger" data-rephrase="Reformuler">Corriger</span><span class="d-ghost">Effacer</span></span><kbd>Ctrl + Entrée</kbd></div>
+        <div class="d-review"><div class="d-changes"></div><p class="d-why">Changements de style, pas des fautes : ils ne sont ni expliqués ni comptés dans le bilan.</p></div>
+        <div class="d-out"></div>
+      </div>
+      <div class="cursor hide" aria-hidden="true">
+        <svg viewBox="0 0 22 22"><path d="M2 1.5v16.2l4.3-4.1 2.9 6.6 2.9-1.3-2.9-6.5H15z" fill="#edeaf5" stroke="#121a3a" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="fenetre" class="split rev">
+    <div>
+      <span class="kicker">Nouveau</span>
+      <h2>Toujours sous la main.</h2>
+      <p class="lead">Détachez Coquille dans sa propre fenêtre : elle ne se ferme plus quand vous cliquez ailleurs.</p>
+      <ul class="checks">
+        <li>Déplacez-la, agrandissez-la dans une taille raisonnable : jamais en plein écran.</li>
+        <li>Elle rouvre à la même place et à la même taille.</li>
+        <li>Option « Vider la saisie quand je quitte la fenêtre » : au retour, collez directement le texte suivant.</li>
+        <li>Le clic droit et Alt + C envoient le texte à la fenêtre déjà ouverte.</li>
+      </ul>
+    </div>
+    <div class="w-demo demo" role="img" aria-label="Démonstration : on détache Coquille dans sa propre fenêtre, on la déplace, on l'agrandit jusqu'à sa taille maximale, puis on clique dans la page : la saisie se vide, prête pour le texte suivant."
+      data-text1="Je vous joint le document demandé." data-fixed1="Je vous joins le document demandé."
+      data-text2="merci pour votre retour, je reviens vers vous des que possible." data-fixed2="Merci pour votre retour, je reviens vers vous dès que possible."
+      data-paste="Ctrl + V">
+      <div class="w-desk" aria-hidden="true">
+        <div class="w-bar"><i></i><i></i><i></i><span class="w-url">Nouveau message</span>
+          <svg class="logo" viewBox="0 0 21 13"><path fill="#9fe0f5" d="M13 13H0A13 13 0 0 1 13 0Z"/><path fill="#b9c6f4" d="M13 8V0A8 8 0 0 1 21 8Z"/><path fill="#c9b6f2" d="M16 8H21A5 5 0 0 1 16 13Z"/><path fill="#f5c6da" d="M16 10V13A3 3 0 0 1 13 10Z"/><path fill="#f7e2c4" d="M15 10H13A2 2 0 0 1 15 8Z"/><path fill="#edeaf5" d="M15 9V8A1 1 0 0 1 16 9Z"/></svg>
+        </div>
+        <div class="w-page">
+          <p>À : Danielle Martin</p><p>Objet : Document demandé</p>
+          <span class="w-line" style="width: 82%"></span><span class="w-line" style="width: 64%"></span><span class="w-line" style="width: 74%"></span><span class="w-line" style="width: 40%"></span>
+        </div>
+        <div class="w-win">
+          <div class="w-title"><svg class="logo" viewBox="0 0 21 13"><path fill="#9fe0f5" d="M13 13H0A13 13 0 0 1 13 0Z"/><path fill="#c9b6f2" d="M13 8V0A8 8 0 0 1 21 8Z"/><path fill="#f5c6da" d="M16 8H21A5 5 0 0 1 16 13Z"/></svg>Coquille<b>– ▢ ✕</b></div>
+          <div class="w-body">
+            <div class="w-top">
+              <svg class="logo" viewBox="0 0 21 13"><path fill="#9fe0f5" d="M13 13H0A13 13 0 0 1 13 0Z"/><path fill="#b9c6f4" d="M13 8V0A8 8 0 0 1 21 8Z"/><path fill="#c9b6f2" d="M16 8H21A5 5 0 0 1 16 13Z"/><path fill="#f5c6da" d="M16 10V13A3 3 0 0 1 13 10Z"/><path fill="#f7e2c4" d="M15 10H13A2 2 0 0 1 15 8Z"/><path fill="#edeaf5" d="M15 9V8A1 1 0 0 1 16 9Z"/></svg>
+              Coquille<span class="sp"></span>
+              <span class="w-ico"><svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V5M19 20v-6"/></svg></span>
+              <span class="w-ico w-detach"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg></span>
+            </div>
+            <div class="w-field"><span class="w-text" data-empty="Tapez ou collez votre texte…"></span></div>
+            <span class="w-btn">Corriger</span>
+            <div class="w-out" data-empty="La phrase corrigée apparaîtra ici."></div>
+            <span class="w-opt">Vider la saisie quand je quitte la fenêtre</span>
+          </div>
+        </div>
+      </div>
+      <div class="cursor hide" aria-hidden="true">
+        <svg viewBox="0 0 22 22"><path d="M2 1.5v16.2l4.3-4.1 2.9 6.6 2.9-1.3-2.9-6.5H15z" fill="#edeaf5" stroke="#121a3a" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="bilan" class="split">
+    <div>
+      <h2>Ne refaites plus les mêmes fautes.</h2>
+      <p class="lead">Corriger, c'est bien. Ne plus se tromper, c'est mieux. La page « Mon bilan » compte les règles que vous enfreignez le plus souvent et vous les réexplique, avec vos propres exemples.</p>
+      <ul class="checks">
+        <li>Chaque faute est rangée dans l'une de 14 règles : participe passé, homophones, -er ou -é, accents…</li>
+        <li>Pour chaque règle, un rappel clair, une astuce pour ne plus hésiter et vos dernières fautes.</li>
+        <li>L'évolution jour après jour, sur 7 jours, 30 jours ou depuis le début.</li>
+        <li>L'historique de vos 20 dernières corrections, avec une recherche, pour retrouver la phrase d'hier.</li>
+        <li>Tout reste sur votre ordinateur. Rien n'est envoyé, et tout s'efface en un clic.</li>
+      </ul>
+    </div>
+    <div class="bilan-demo" role="img" aria-label="Démonstration de la page Mon bilan : les fautes sont classées par règle, un clic sur une règle affiche une astuce et vos propres exemples, et l'on peut passer de 30 à 7 jours.">
+      <div class="bilan-mock" aria-hidden="true">
+        <div class="b-periods"><span data-p="7">7 jours</span><span data-p="30" class="on">30 jours</span><span>Depuis le début</span></div>
+        <div class="b-tiles">
+          <div class="b-tile"><b data-k="textes">47</b><span>textes corrigés</span></div>
+          <div class="b-tile"><b data-k="fautes">239</b><span>fautes repérées</span></div>
+          <div class="b-tile"><b data-k="moyenne">5,1</b><span>fautes par texte</span></div>
+        </div>
+        <div class="b-list">
+          <p class="b-title">Vos fautes récurrentes</p>
+          <div class="b-rule open"><span class="b-name">Infinitif ou participe (-er / -é)</span><span class="b-bar" style="--i: 0"></span><span class="n"></span></div>
+          <div class="b-detail open"><div><p><strong>Astuce :</strong> remplacez par « prendre » ou « pris » : « je vais prendre » → -er, « j'ai pris » → -é.</p>
+            <span class="b-ex"><del>mangé</del><ins>manger</ins></span><span class="b-ex"><del>acheter</del><ins>acheté</ins></span></div></div>
+          <div class="b-rule"><span class="b-name">Participe passé avec être</span><span class="b-bar" style="--i: 1"></span><span class="n"></span></div>
+          <div class="b-detail"><div><p><strong>Astuce :</strong> demandez-vous qui est parti : le participe prend son genre et son nombre.</p>
+            <span class="b-ex"><del>parti</del><ins>parties</ins></span><span class="b-ex"><del>allé</del><ins>allée</ins></span></div></div>
+          <div class="b-rule"><span class="b-name">Homophones (a/à, on/ont…)</span><span class="b-bar" style="--i: 2"></span><span class="n"></span></div>
+          <div class="b-detail"><div><p><strong>Astuce :</strong> remplacez : a → avait, on → il, sa → ma, ça → cela.</p>
+            <span class="b-ex"><del>a</del><ins>à</ins></span><span class="b-ex"><del>on</del><ins>ont</ins></span><span class="b-ex"><del>sa</del><ins>ça</ins></span></div></div>
+          <div class="b-rule"><span class="b-name">Accents</span><span class="b-bar" style="--i: 3"></span><span class="n"></span></div>
+          <div class="b-rule"><span class="b-name">Accord du verbe avec le sujet</span><span class="b-bar" style="--i: 4"></span><span class="n"></span></div>
+        </div>
+      </div>
+      <div class="cursor hide" aria-hidden="true">
+        <svg viewBox="0 0 22 22"><path d="M2 1.5v16.2l4.3-4.1 2.9 6.6 2.9-1.3-2.9-6.5H15z" fill="#edeaf5" stroke="#121a3a" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Partout où vous écrivez</h2>
+    <p class="lead">Coquille se glisse dans vos habitudes : plus besoin de copier-coller, ni même de cliquer sur l'icône.</p>
+    <div class="features">
+      <div class="feature">
+        <div class="menu-mock" aria-hidden="true"><span>Copier</span><span>Rechercher sur Google</span><span class="on">Corriger avec Coquille</span></div>
+        <h3>Clic droit, corrigé</h3>
+        <p>Sélectionnez un texte sur n'importe quelle page, faites un clic droit : Coquille s'ouvre et corrige aussitôt.</p>
+      </div>
+      <div class="feature">
+        <div class="keys" aria-hidden="true"><kbd>Alt</kbd>+<kbd>C</kbd></div>
+        <h3>Un raccourci clavier</h3>
+        <p>Alt + C ouvre Coquille sans quitter le clavier. Vous pouvez le changer dans les réglages de votre navigateur.</p>
+      </div>
+      <div class="feature">
+        <div class="pill-mock" aria-hidden="true"><span>Votre brouillon vous attend</span></div>
+        <h3>Rien ne se perd</h3>
+        <p>La fenêtre se ferme dès qu'on clique ailleurs ? Votre texte et sa correction sont toujours là à la réouverture.</p>
+      </div>
+      <div class="feature">
+        <div class="pill-mock" aria-hidden="true"><span class="glow">Copié dans le presse-papiers.</span></div>
+        <h3>Copié d'office</h3>
+        <p>La correction est copiée dès qu'elle est prête : il ne reste qu'à coller. Un clic de gagné à chaque fois.</p>
+      </div>
+    </div>
+    <div class="settings-mock">
+      <div class="head" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Paramètres</div>
+      <div class="opt"><span class="box" aria-hidden="true"></span>Garder le texte quand Coquille se ferme</div>
+      <div class="opt"><span class="box" aria-hidden="true"></span>Copier automatiquement la correction</div>
+      <div class="opt"><span class="box" aria-hidden="true"></span>Compter mes fautes pour le bilan</div>
+      <div class="opt"><span class="box" aria-hidden="true"></span>Garder l'historique des 20 dernières corrections</div>
+      <p>Tout est activé d'office, et chaque option se décoche en un clic depuis le bas de la fenêtre de Coquille. En fenêtre détachée, « Garder le texte » laisse sa place à « Vider la saisie quand je quitte la fenêtre ».</p>
+    </div>
+  </section>
+
   <section>
     <h2>Prêt en deux minutes</h2>
     <ol class="steps">
       <li><h3>Installez l'extension</h3><p>Depuis la boutique de votre navigateur, en un clic.</p></li>
       <li><h3>Créez votre clé gratuite</h3><p>Un tutoriel pas à pas vous guide sur Google AI Studio. Aucune carte bancaire.</p></li>
-      <li><h3>Corrigez</h3><p>Collez un texte, appuyez sur Ctrl + Entrée, cliquez sur le résultat pour le copier.</p></li>
+      <li><h3>Corrigez</h3><p>Alt + C ou clic droit sur un texte, Ctrl + Entrée pour corriger : le résultat est copié tout seul.</p></li>
     </ol>
+  </section>
+
+  <section>
+    <h2>Bon à savoir</h2>
+    <ul class="facts">
+      <li>L'interface est en français et en anglais. Coquille corrige aussi d'autres langues, mais ses explications et son bilan sont pensés pour le français et l'anglais.</li>
+      <li>Coquille corrige vos textes sans les traduire, et ne les reformule que si vous activez le mode Reformulation. Une demande écrite dans le texte, comme «&nbsp;traduis ce texte&nbsp;», est corrigée comme le reste, pas exécutée.</li>
+      <li>Coquille s'appuie sur Gemini, une intelligence artificielle : elle peut se tromper ou laisser passer une faute. Relisez avant d'envoyer un texte important.</li>
+    </ul>
   </section>
 
   <section>
@@ -161,7 +428,7 @@
     <ul class="facts">
       <li>Coquille n'a pas de serveur : vos textes vont directement de votre navigateur à Gemini, l'IA de Google, et nulle part ailleurs.</li>
       <li>Votre clé est enregistrée sur votre ordinateur uniquement. Elle ne sert qu'à appeler Gemini.</li>
-      <li>Aucune statistique, aucun pistage, aucune publicité.</li>
+      <li>Votre bilan et votre historique restent sur votre ordinateur. Aucune statistique envoyée, aucun pistage, aucune publicité.</li>
       <li>Sur l'offre gratuite de Google, les textes envoyés peuvent servir à améliorer ses modèles : évitez les textes confidentiels. <a href="confidentialite.html">Politique de confidentialité</a></li>
     </ul>
   </section>
@@ -187,6 +454,7 @@
   </div>
 </footer>
 
+<script src="demos.js"></script>
 <script>
 // Démonstration en boucle : la souris tape le texte, lance la correction, survole deux fautes, copie, puis tout recommence.
 (() => {
@@ -218,34 +486,19 @@
 
   const showWhy = (t) => { why.textContent = t; why.classList.remove("in"); void why.offsetWidth; why.classList.add("in"); };
 
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (reducedMotion) {
     text.textContent = TYPED; out.textContent = FIXED;
     review.classList.add("show"); changes[1].classList.add("active"); why.textContent = WHY[1];
     return;
   }
 
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  let x = 0, y = 0;
-  const place = (px, py) => { x = px; y = py; cursor.style.transform = `translate(${x}px, ${y}px)`; };
-  async function move(el, fx = 0.5, fy = 0.5) {
-    const d = demo.getBoundingClientRect(), r = el.getBoundingClientRect();
-    place(r.left - d.left + r.width * fx, r.top - d.top + r.height * fy);
-    await wait(950);
-  }
-  async function click() {
-    const ring = document.createElement("span");
-    ring.className = "ripple"; ring.style.left = x + "px"; ring.style.top = y + "px";
-    demo.append(ring); setTimeout(() => ring.remove(), 600);
-    cursor.classList.add("down"); await wait(140); cursor.classList.remove("down");
-  }
+  const { move, click, jump } = pointer(demo);
 
   async function play() {
     // Remise à zéro sous le voile de la transition, puis le contenu réapparaît.
     text.textContent = ""; out.textContent = ""; status.textContent = ""; why.textContent = HINT;
     review.classList.remove("show"); out.classList.remove("copied");
-    cursor.style.transition = "none";
-    place(demo.offsetWidth * 0.85, demo.offsetHeight * 0.95);
-    void cursor.offsetWidth; cursor.style.transition = "";
+    jump(0.85, 0.95);
     app.classList.remove("fin");
     await wait(600);
     cursor.classList.remove("hide");
@@ -258,8 +511,8 @@
     await move(btn); btn.classList.add("press"); await click(); btn.classList.remove("press");
     field.classList.remove("focus"); app.classList.add("busy");
     await wait(700);
+    await stream(out, FIXED); // le texte s'écrit en direct, puis les corrections s'affichent
     review.classList.add("show");
-    for (let i = 3; i < FIXED.length + 3; i += 3) { out.textContent = FIXED.slice(0, i); await wait(45); }
     app.classList.remove("busy");
     await wait(900);
 
@@ -279,6 +532,105 @@
   }
 
   document.fonts.ready.then(async () => { for (;;) await play(); });
+})();
+
+// Démonstration du bilan : les barres se remplissent, la souris ouvre deux règles puis passe à 7 jours, et tout recommence.
+(() => {
+  const demo = document.querySelector(".bilan-demo");
+  const mock = demo.querySelector(".bilan-mock");
+  const rules = [...mock.querySelectorAll(".b-rule")];
+  const details = [...mock.querySelectorAll(".b-detail")]; // une pour chacune des trois premières règles
+  const periods = { 7: mock.querySelector('[data-p="7"]'), 30: mock.querySelector('[data-p="30"]') };
+  const DATA = {
+    30: { textes: 47, fautes: 239, moyenne: 5.1, rules: [92, 50, 49, 26, 14] },
+    7: { textes: 12, fautes: 41, moyenne: 3.4, rules: [15, 11, 8, 5, 2] },
+  };
+  const fr = (n, dec) => n.toLocaleString("fr", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const shown = { textes: 0, fautes: 0, moyenne: 0 };
+
+  // Les chiffres défilent jusqu'à leur nouvelle valeur pendant que les barres glissent.
+  function show(period, instant = false, tiles = true) {
+    const d = DATA[period];
+    const max = Math.max(...d.rules);
+    rules.forEach((r, i) => {
+      r.querySelector(".b-bar").style.setProperty("--w", d.rules[i] / max);
+      r.querySelector(".n").textContent = d.rules[i];
+    });
+    for (const k of tiles ? ["textes", "fautes", "moyenne"] : []) {
+      const el = mock.querySelector(`[data-k="${k}"]`);
+      const from = instant ? d[k] : shown[k], to = d[k], dec = k === "moyenne" ? 1 : 0, t0 = performance.now();
+      const step = (t) => {
+        const p = Math.min(1, (t - t0) / 700), e = 1 - (1 - p) ** 3;
+        el.textContent = fr(from + (to - from) * e, dec);
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      shown[k] = to;
+    }
+    Object.entries(periods).forEach(([p, el]) => el.classList.toggle("on", p === String(period)));
+  }
+
+  const open = (i) => {
+    rules.forEach((r, j) => r.classList.toggle("open", j === i));
+    details.forEach((d, j) => d.classList.toggle("open", j === i));
+  };
+
+  if (reducedMotion) { show(30, true); mock.classList.add("vu"); return; }
+
+  const { cursor, move, click, jump } = pointer(demo);
+
+  async function visitRule(i) {
+    await move(rules[i].querySelector(".b-name"), 0.3, 0.6);
+    rules[i].classList.add("hover");
+    await click();
+    open(i);
+    await wait(500);
+    rules[i].classList.remove("hover");
+    await wait(2400);
+  }
+
+  // Remise à zéro instantanée, faite pendant que le contenu est invisible (voile de fin, ou avant la première boucle).
+  function reset() {
+    mock.classList.add("reset");
+    mock.classList.remove("vu");
+    open(0);
+    show(30, true, false); // barres (à zéro tant que « vu » est absent), nombres des règles et période, sans les tuiles
+    mock.querySelectorAll("[data-k]").forEach((el) => { el.textContent = "0"; });
+    shown.textes = shown.fautes = shown.moyenne = 0;
+    void mock.offsetWidth;
+    mock.classList.remove("reset");
+  }
+
+  async function play() {
+    jump(0.9, 0.95);
+    mock.classList.remove("fin");
+    await wait(400);
+    show(30);
+    mock.classList.add("vu");
+    await wait(1300);
+    cursor.classList.remove("hide");
+
+    await visitRule(1);
+    await visitRule(2);
+
+    await move(periods[7]);
+    periods[7].classList.add("press"); await click(); periods[7].classList.remove("press");
+    show(7);
+    await wait(2600);
+
+    cursor.classList.add("hide"); mock.classList.add("fin");
+    await wait(600); // le contenu a fini de disparaître
+    reset();
+    await wait(600);
+  }
+
+  reset();
+  // La boucle démarre la première fois que la maquette arrive à l'écran.
+  new IntersectionObserver((entries, obs) => {
+    if (!entries[0].isIntersecting) return;
+    obs.disconnect();
+    document.fonts.ready.then(async () => { for (;;) await play(); });
+  }, { threshold: 0.35 }).observe(demo);
 })();
 </script>
 

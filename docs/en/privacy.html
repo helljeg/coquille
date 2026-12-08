@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coquille privacy policy</title>
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../site.css">
+<link rel="alternate" hreflang="fr" href="https://helljeg.github.io/coquille/confidentialite.html">
+<link rel="alternate" hreflang="en" href="https://helljeg.github.io/coquille/en/privacy.html">
+<style>
+  main { padding-top: clamp(40px, 7vw, 80px); }
+  h1 { font-size: clamp(40px, 6vw, 72px); }
+  h2 { margin-top: 48px; font-size: 28px; font-stretch: 85%; }
+  li { max-width: 62ch; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<header class="top wrap"><a class="brand" href="./">Coquille</a><a class="lang" href="../confidentialite.html" hreflang="fr" lang="fr">Français</a></header>
+<main class="wrap">
+  <h1>Privacy policy</h1>
+  <p class="muted">Last updated: December 7, 2026 (version 1.2).</p>
+  <p>Coquille is a browser extension that corrects your texts with Gemini, Google's artificial intelligence. This page explains what data is processed, by whom, and why.</p>
+
+  <h2>What Coquille does not do</h2>
+  <ul>
+    <li>Coquille has no server. The developer does not receive, see or store any of your texts.</li>
+    <li>No usage analytics, no tracking, no ads, no data selling. Your progress stats stay on your computer.</li>
+    <li>Coquille does not read the pages you visit: it only processes the text you paste into its window, or the text you select and hand to it with the “Correct with Coquille” right-click menu.</li>
+  </ul>
+
+  <h2>The texts you correct</h2>
+  <p>When you click “Correct”, the text you entered is sent directly from your browser to Google's Gemini API (generativelanguage.googleapis.com), with your key. Right after the correction, the text and the list of corrections are sent the same way to get an explanation and a category for each rule.</p>
+  <p>These requests are subject to the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a> and the <a href="https://policies.google.com/privacy">Google privacy policy</a>. On the free tier, Google may use the texts you send to improve its products: do not submit confidential texts.</p>
+
+  <h2>Your API key</h2>
+  <p>The key you create on Google AI Studio is stored in the extension's local storage, on your computer only. It is only sent to Google, to authenticate your correction requests. You can replace it at any time with the extension's key icon, and delete it by uninstalling the extension.</p>
+  <p>Tip: do not enable billing on the Google project linked to your key. That way it stays free and cannot incur any charges.</p>
+
+  <h2>Other local data</h2>
+  <p>Everything below is saved in the extension's storage, on your computer only, and is never sent:</p>
+  <ul>
+    <li><strong>The draft</strong>: the last text you entered and its correction, so you find them again when you reopen the window. It is cleared when the browser closes, and can be turned off in the settings.</li>
+    <li><strong>My progress</strong>: the number of mistakes per day and per rule category, and for each category your five latest examples (the wrong word and its correction, never the whole text). Can be turned off in the settings, and reset from the “My progress” page.</li>
+    <li><strong>The history</strong>: your last 20 corrections, original and corrected text. Can be turned off in the settings (which clears it), or cleared from the “My progress” page.</li>
+    <li>Your choices in the settings and, when Google's free quota is reached, the time the wait ends, to show the countdown.</li>
+  </ul>
+  <p>Everything is deleted if you uninstall the extension.</p>
+
+  <h2>Donations</h2>
+  <p>The “Support” button opens a donation page hosted by a third-party payment service. Coquille has no access to any payment information.</p>
+
+  <h2>Contact</h2>
+  <p>For any question: <a href="https://github.com/helljeg/coquille/issues">open an issue on the project page</a>.</p>
+</main>
+<footer class="bottom"><div class="wrap"><a href="./">Back to home</a></div></footer>
+</body>
+</html>

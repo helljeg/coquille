@@ -21,6 +21,9 @@
 
 * { box-sizing: border-box; }
 
+/* Barres de défilement fines, rose nacré, sur toutes les pages de l'extension (Firefox, et Chrome/Edge depuis la 121). */
+* { scrollbar-width: thin; scrollbar-color: rgb(245 198 218 / 0.55) transparent; }
+
 body {
   margin: 0;
   background: var(--abysse);

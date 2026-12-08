@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="bilanPageTitle"></title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="bilan.css">
+</head>
+<body>
+<main class="page">
+
+  <header class="top">
+    <svg class="logo" viewBox="0 0 21 13" aria-hidden="true">
+      <path style="--o: 13px 13px; --i: 0" fill="#9fe0f5" d="M13 13H0A13 13 0 0 1 13 0Z"/>
+      <path style="--o: 13px 8px; --i: 1" fill="#b9c6f4" d="M13 8V0A8 8 0 0 1 21 8Z"/>
+      <path style="--o: 16px 8px; --i: 2" fill="#c9b6f2" d="M16 8H21A5 5 0 0 1 16 13Z"/>
+      <path style="--o: 16px 10px; --i: 3" fill="#f5c6da" d="M16 10V13A3 3 0 0 1 13 10Z"/>
+      <path style="--o: 15px 10px; --i: 4" fill="#f7e2c4" d="M15 10H13A2 2 0 0 1 15 8Z"/>
+      <path style="--o: 15px 9px; --i: 5" fill="#edeaf5" d="M15 9V8A1 1 0 0 1 16 9Z"/>
+    </svg>
+    <div>
+      <h1 data-i18n="bilan"></h1>
+      <p class="lead" data-i18n="bilanLead"></p>
+    </div>
+  </header>
+
+  <div class="periods" role="group" data-i18n-aria-label="bilanPeriod">
+    <button data-period="7" data-i18n="bilan7"></button>
+    <button data-period="30" aria-pressed="true" data-i18n="bilan30"></button>
+    <button data-period="tout" data-i18n="bilanAll"></button>
+  </div>
+
+  <p class="note" id="paused" hidden data-i18n="bilanPaused"></p>
+
+  <section class="tiles" data-i18n-aria-label="bilanTiles">
+    <div class="tile"><span class="value" id="tTextes">0</span><span class="label" data-i18n="bilanTexts"></span></div>
+    <div class="tile"><span class="value" id="tFautes">0</span><span class="label" data-i18n="bilanMistakes"></span></div>
+    <div class="tile"><span class="value" id="tMoyenne">0</span><span class="label" data-i18n="bilanAverage"></span></div>
+    <div class="tile wide"><span class="value small" id="tTop">–</span><span class="label" data-i18n="bilanTop"></span></div>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="bilanRules"></h2>
+    <p class="hint" data-i18n="bilanRulesHint"></p>
+    <div id="empty" class="empty" hidden data-i18n="bilanEmpty"></div>
+    <ol class="rules" id="rules"></ol>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="bilanTrend"></h2>
+    <p class="hint" id="trendHint" data-i18n="bilanPerDay"></p>
+    <div class="trend" id="trend" aria-hidden="true"></div>
+    <div class="axis" id="axis" aria-hidden="true"></div>
+    <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+    <details class="table-view">
+      <summary data-i18n="bilanShowNumbers"></summary>
+      <table>
+        <thead><tr><th scope="col" data-i18n="bilanColPeriod"></th><th scope="col" data-i18n="bilanColTexts"></th><th scope="col" data-i18n="bilanColMistakes"></th></tr></thead>
+        <tbody id="trendTable"></tbody>
+      </table>
+    </details>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 data-i18n="bilanHistory"></h2>
+      <input class="field search" id="search" type="search" data-i18n-placeholder="bilanSearch" data-i18n-aria-label="bilanSearchLabel">
+    </div>
+    <p class="hint" id="historyHint" data-i18n="bilanHistoryHint"></p>
+    <ul class="history" id="history"></ul>
+    <div class="status" id="status" role="status"></div>
+  </section>
+
+  <footer class="actions">
+    <button class="ghost" id="clearHistory" data-i18n="bilanClearHistory"></button>
+    <button class="ghost" id="reset" data-i18n="bilanReset"></button>
+  </footer>
+
+</main>
+<script src="i18n.js"></script>
+<script src="regles.js"></script>
+<script src="diff.js"></script>
+<script src="bilan.js"></script>
+</body>
+</html>

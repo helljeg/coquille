@@ -1,5 +1,9 @@
-// Fabrique le zip à envoyer aux boutiques (Chrome Web Store, Edge Add-ons, Firefox AMO) : node build.js
-// Un zip pour Chrome et Firefox, un second pour Edge. Ils excluent tout ce qui ne sert qu'au développement.
+// Fabrique les zips à envoyer aux boutiques : node build.js
+// Un zip par famille de navigateurs, chacun avec le manifest qu'il attend, pour qu'aucune boutique n'affiche d'avertissement :
+//   coquille-<v>.zip         Chrome Web Store (manifest complet, comme le dossier)
+//   coquille-<v>-firefox.zip Firefox AMO      (sans background.service_worker, que Firefox ignore avec un avertissement)
+//   coquille-<v>-edge.zip    Edge Add-ons     (sans background.scripts, qu'Edge refuse, ni réglages Firefox)
+// Ils excluent tout ce qui ne sert qu'au développement.
 const { execSync } = require("child_process");
 const fs = require("fs");
 
@@ -14,19 +18,23 @@ const ignore = "test.js bench.js build.js README.md graphify-out docs publicatio
 const run = (cmd) => execSync(cmd, { stdio: "inherit" }); // s'arrête à la première erreur
 
 run("node test.js");
-// Un avertissement est attendu : Firefox ignore background.service_worker (utilisé par Chrome) et lit background.scripts.
-run(`npx --yes web-ext@8 lint --source-dir . --ignore-files ${ignore}`);
 run(`npx --yes web-ext@8 build --source-dir . --artifacts-dir dist --ignore-files ${ignore} --filename coquille-${version}.zip --overwrite-dest`);
-console.log(`Prêt : dist/coquille-${version}.zip`);
+console.log(`Prêt pour Chrome : dist/coquille-${version}.zip`);
 
-// Edge refuse background.scripts (exigé par Firefox) : copie sans ce champ ni les réglages Firefox.
+// Copie du dossier avec un manifest retouché, puis zip (et lint pour Firefox, dont web-ext est le validateur).
 const skip = ignore.split(" ").concat(".claude");
-fs.rmSync("dist/edge", { recursive: true, force: true });
-for (const f of fs.readdirSync(".")) if (!skip.includes(f)) fs.cpSync(f, `dist/edge/${f}`, { recursive: true });
-const edge = JSON.parse(manifest);
-delete edge.background.scripts;
-delete edge.browser_specific_settings;
-fs.writeFileSync("dist/edge/manifest.json", JSON.stringify(edge, null, 2));
-run(`npx --yes web-ext@8 build --source-dir dist/edge --artifacts-dir dist --filename coquille-${version}-edge.zip --overwrite-dest`);
-fs.rmSync("dist/edge", { recursive: true });
-console.log(`Prêt pour Edge : dist/coquille-${version}-edge.zip`);
+function variant(name, edit, lint = false) {
+  const dir = `dist/${name}`;
+  fs.rmSync(dir, { recursive: true, force: true });
+  for (const f of fs.readdirSync(".")) if (!skip.includes(f)) fs.cpSync(f, `${dir}/${f}`, { recursive: true });
+  const m = JSON.parse(manifest);
+  edit(m);
+  fs.writeFileSync(`${dir}/manifest.json`, JSON.stringify(m, null, 2));
+  if (lint) run(`npx --yes web-ext@8 lint --source-dir ${dir}`);
+  run(`npx --yes web-ext@8 build --source-dir ${dir} --artifacts-dir dist --filename coquille-${version}-${name}.zip --overwrite-dest`);
+  fs.rmSync(dir, { recursive: true });
+  console.log(`Prêt pour ${name} : dist/coquille-${version}-${name}.zip`);
+}
+
+variant("firefox", (m) => { delete m.background.service_worker; }, true);
+variant("edge", (m) => { delete m.background.scripts; delete m.browser_specific_settings; });
