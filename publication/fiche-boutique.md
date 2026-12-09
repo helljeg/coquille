@@ -1,9 +1,16 @@
 # Coquille : fiche boutique et guide de publication
 
-Tout ce qu'il faut copier-coller dans les trois boutiques pour la **version 1.3.0**.
-Zips : `node build.js` fabrique un zip par boutique, chacun avec le manifest qu'elle attend (aucun avertissement) : `dist/coquille-1.3.0.zip` (Chrome), `dist/coquille-1.3.0-firefox.zip` (Firefox) et `dist/coquille-1.3.0-edge.zip` (Edge).
+Tout ce qu'il faut copier-coller dans les trois boutiques pour la **version 1.4.0**.
+Zips : `node build.js` fabrique un zip par boutique, chacun avec le manifest qu'elle attend (aucun avertissement) : `dist/coquille-1.4.0.zip` (Chrome), `dist/coquille-1.4.0-firefox.zip` (Firefox) et `dist/coquille-1.4.0-edge.zip` (Edge).
 
-## Ce qui change avec la 1.3 (à lire avant d'envoyer)
+## Ce qui change avec la 1.4 (à lire avant d'envoyer)
+
+- **Rapidité et fiabilité, rien de visible à part ça** : plusieurs modèles Gemini Flash-Lite en compétition (le plus rapide répond, les autres sont annulés), réponse en un bloc (plus de flux, que des proxys d'entreprise coupaient), délai maximal de 10 s, erreurs toujours en français (plus de « Failed to fetch »).
+- **Aucune nouvelle permission**, aucune nouvelle donnée envoyée ailleurs que chez Google : la mise à jour s'installe sans avertissement.
+- **Captures inchangées** : l'interface est la même. Seule la description perd « s'écrit en direct » (la réponse arrive d'un bloc, en fondu).
+- **Firefox** : la 1.3 est peut-être encore en examen ; envoyer la 1.4 par-dessus remplace la version en attente.
+
+## Ce qui changeait avec la 1.3
 
 - **Chrome et Edge passent directement de la 1.0 à la 1.3** : les 1.1 et 1.2 n'ont jamais été envoyées. Les notes de version ci-dessous annoncent donc tout (1.1, 1.2 et 1.3).
 - **Mode Reformulation** : un interrupteur Correction / Reformulation en haut de la fenêtre, puis un second pour le ton : Professionnel (par défaut) ou Décontracté. Les changements de style sont surlignés, ni expliqués ni comptés dans le bilan. C'est dit dans l'extension (sous l'interrupteur), sur le site et dans la description ci-dessous (la phrase « ne les reformule pas » a été remplacée).
@@ -28,7 +35,7 @@ Zips : `node build.js` fabrique un zip par boutique, chacun avec le manifest qu'
 **Description** :
 > Coquille corrige vos textes en un clic : orthographe, grammaire, conjugaison et ponctuation.
 >
-> • Collez un texte, appuyez sur Ctrl + Entrée : la phrase corrigée s'écrit en direct, et elle est copiée d'office.
+> • Collez un texte, appuyez sur Ctrl + Entrée : la phrase corrigée arrive en une seconde environ, et elle est copiée d'office.
 > • Chaque faute est biffée et sa correction soulignée. Survolez-la pour comprendre la règle.
 > • Clic droit sur un texte sélectionné, ou Alt + C : Coquille s'ouvre sans copier-coller.
 > • « Mon bilan » compte les règles que vous enfreignez le plus souvent et vous les réexplique, avec vos propres exemples.
@@ -49,7 +56,10 @@ Zips : `node build.js` fabrique un zip par boutique, chacun avec le manifest qu'
 >
 > Gemini est une marque de Google. Coquille n'est pas affiliée à Google.
 
-**Notes de version** (si la boutique les demande) :
+**Notes de version 1.4** (Chrome et Edge, qui ont déjà la 1.3) :
+> Plus rapide et plus fiable : Coquille interroge plusieurs modèles Gemini en même temps et garde la réponse la plus rapide, en une seconde environ la plupart du temps. Plus d'attente de plusieurs dizaines de secondes : au-delà de 10 s, un message clair s'affiche. Les erreurs de connexion sont expliquées en français, et Coquille fonctionne mieux derrière les réseaux d'entreprise.
+
+**Notes de version complètes** (Firefox, dont aucune version n'a encore été publiée) : la phrase 1.4 ci-dessus, suivie de :
 > Nouveau : le mode Reformulation (interrupteur Correction / Reformulation, ton professionnel ou décontracté) et la fenêtre détachée, pour garder Coquille sous la main. Coquille parle aussi anglais : l'interface suit la langue du navigateur. Et aussi : la page « Mon bilan », le clic droit « Corriger avec Coquille », le raccourci Alt + C, le brouillon gardé et la copie automatique. Les demandes écrites dans un texte (« traduis… ») sont désormais corrigées, jamais exécutées.
 
 **Captures** : `publication/captures/fr/` — `capture-popup.png`, `capture-reformulation.png`, `capture-fenetre.png`, `capture-bilan.png`, `capture-tuto.png` · **Vignette** : `vignette-440x280.png`
@@ -65,7 +75,7 @@ Zips : `node build.js` fabrique un zip par boutique, chacun avec le manifest qu'
 **Description**:
 > Coquille corrects your texts in one click: spelling, grammar, verb forms and punctuation.
 >
-> • Paste a text and press Ctrl + Enter: the corrected text appears live and is copied automatically.
+> • Paste a text and press Ctrl + Enter: the corrected text arrives in about a second and is copied automatically.
 > • Every mistake is struck out and its correction underlined. Hover over it to understand the rule.
 > • Right-click selected text, or press Alt + C: Coquille opens without any copy-pasting.
 > • “My progress” counts the rules you break most often and explains them again, with your own examples.
@@ -86,7 +96,10 @@ Zips : `node build.js` fabrique un zip par boutique, chacun avec le manifest qu'
 >
 > Gemini is a trademark of Google. Coquille is not affiliated with Google.
 
-**Release notes** (if asked):
+**Release notes 1.4** (Chrome and Edge, which already have 1.3):
+> Faster and more reliable: Coquille asks several Gemini models at once and keeps the fastest answer, usually in about a second. No more waiting for tens of seconds: after 10 seconds, a clear message appears. Connection errors are explained in your language, and Coquille works better behind company networks.
+
+**Full release notes** (Firefox, where no version has been published yet): the 1.4 text above, followed by:
 > New: Rewrite mode (a Correct / Rewrite switch, with a professional or casual tone) and a separate window to keep Coquille at hand. Coquille also speaks English: the interface follows your browser's language. Also new: the “My progress” page, the “Correct with Coquille” right-click menu, the Alt + C shortcut, a saved draft and automatic copy. Requests written inside a text (“translate…”) are now corrected, never carried out.
 
 **Screenshots**: `publication/captures/en/` — `capture-popup.png`, `capture-reformulation.png`, `capture-fenetre.png`, `capture-bilan.png`, `capture-tuto.png` · **Promo tile**: `vignette-440x280.png`
@@ -101,7 +114,7 @@ Zips : `node build.js` fabrique un zip par boutique, chacun avec le manifest qu'
 
 Tableau de bord : https://chrome.google.com/webstore/devconsole
 
-1. **Package** → « Importer un nouveau package » : `dist/coquille-1.3.0.zip`.
+1. **Package** → « Importer un nouveau package » : `dist/coquille-1.4.0.zip`.
 2. **Fiche Play Store** : en haut, le menu de langue montre l'anglais (langue par défaut) ; remplissez-le avec la fiche anglaise et ses captures. Ajoutez ensuite le français (« Ajouter une langue ») avec la fiche française et ses captures.
 3. **Pratiques de confidentialité** (à mettre à jour) :
    - **Objectif unique** : « Corriger l'orthographe et la grammaire d'un texte saisi par l'utilisateur, à l'aide de l'API Gemini. »
@@ -115,7 +128,7 @@ Tableau de bord : https://chrome.google.com/webstore/devconsole
 
 Tableau de bord : https://partner.microsoft.com/dashboard/microsoftedge
 
-1. **Packages** : `dist/coquille-1.3.0-edge.zip` (Edge refuse `background.scripts`, que `build.js` retire de ce zip).
+1. **Packages** : `dist/coquille-1.4.0-edge.zip` (Edge refuse `background.scripts`, que `build.js` retire de ce zip).
 2. **Store listings** : renseignez **English** et **Français** (« Manage languages » si l'une manque), avec les textes, captures et logo 300 × 300.
 3. Publier.
 
@@ -123,7 +136,7 @@ Tableau de bord : https://partner.microsoft.com/dashboard/microsoftedge
 
 Tableau de bord : https://addons.mozilla.org/developers/
 
-1. « Envoyer une nouvelle version » : `dist/coquille-1.3.0-firefox.zip` (sans `background.service_worker`, que Firefox signalait par un avertissement). AMO peut demander le code source : il est lisible tel quel, répondre « non ».
+1. « Envoyer une nouvelle version » : `dist/coquille-1.4.0-firefox.zip` (sans `background.service_worker`, que Firefox signalait par un avertissement). AMO peut demander le code source : il est lisible tel quel, répondre « non ».
 2. **Modifier la fiche** : le sélecteur de langue en haut de la fiche permet de remplir l'anglais et le français.
 3. Si AMO signale un changement de langue par défaut (fr → en), vérifiez dans les réglages de la fiche que la langue par défaut est bien l'anglais, puis complétez le français.
 4. Le manifest déclare déjà les données transmises (`personalCommunications`, `authenticationInfo`).

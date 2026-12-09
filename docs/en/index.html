@@ -511,7 +511,7 @@
     await move(btn); btn.classList.add("press"); await click(); btn.classList.remove("press");
     field.classList.remove("focus"); app.classList.add("busy");
     await wait(700);
-    await stream(out, FIXED); // le texte s'écrit en direct, puis les corrections s'affichent
+    await stream(out, FIXED); // la réponse arrive d'un bloc en fondu, puis les corrections s'affichent
     review.classList.add("show");
     app.classList.remove("busy");
     await wait(900);

@@ -40,9 +40,12 @@ function loopWhenVisible(el, play) {
   }, { threshold: 0.35 }).observe(el);
 }
 
-// Texte qui s'écrit au fil de l'eau, comme la réponse de Gemini.
+// Réponse affichée d'un bloc en fondu, comme dans l'extension depuis la 1.4 (réponse complète, plus de flux).
 async function stream(el, text) {
-  for (let i = 3; i < text.length + 3; i += 3) { el.textContent = text.slice(0, i); await wait(40); }
+  el.textContent = text;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    el.animate([{ opacity: 0, filter: "blur(3px)" }, { opacity: 1, filter: "none" }], { duration: 300, easing: "ease-out" });
+  await wait(300);
 }
 
 // Reformulation : la souris bascule le switch, reformule en ton professionnel, puis passe en décontracté.

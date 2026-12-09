@@ -65,6 +65,9 @@
     font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; cursor: copy;
   }
   #output:empty::before { content: attr(data-empty); color: var(--nacre-2); font-size: 13.5px; }
+  /* La réponse arrive en un bloc : fondu court, qui ne fait jamais attendre (la copie part en même temps). */
+  #output.arrive { animation: fondu 0.3s ease-out; }
+  @keyframes fondu { from { opacity: 0; filter: blur(3px); } }
   #output.copied { animation: copie 0.7s ease-out; }
   @keyframes copie { from { box-shadow: 0 0 0 2px #c9b6f2, 0 0 24px #c9b6f266; } to { box-shadow: 0 0 0 2px transparent; } }
 
@@ -135,7 +138,7 @@
   #nokey p { margin: 0 auto 16px; max-width: 30ch; color: var(--nacre-2); }
 
   @media (prefers-reduced-motion: reduce) {
-    .busy .logo path, #review, #review.loading #changes, #output.copied, #quota, #options { animation: none; }
+    .busy .logo path, #review, #review.loading #changes, #output.arrive, #output.copied, #quota, #options { animation: none; }
     .toggle svg, .switch, .switch::after, .mode label { transition: none; }
     #quota .track { display: none; }
     del { animation: none; background-size: 100% 1.5px; }

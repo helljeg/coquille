@@ -20,7 +20,7 @@ Une extension de navigateur gratuite qui corrige l'orthographe et la grammaire d
 
 ## Ce que fait Coquille
 
-- **Elle corrige** l'orthographe, la grammaire, la conjugaison et la ponctuation. Collez un texte, appuyez sur Ctrl + Entrée : la phrase corrigée s'écrit en direct, et elle est copiée d'office.
+- **Elle corrige** l'orthographe, la grammaire, la conjugaison et la ponctuation. Collez un texte, appuyez sur Ctrl + Entrée : la phrase corrigée arrive en une seconde environ, et elle est copiée d'office.
 - **Elle montre** chaque faute biffée, avec sa correction à côté.
 - **Elle explique** : survolez une correction pour lire la règle qui s'applique.
 - **Elle respecte votre texte** : le sens, la langue et les retours à la ligne restent les vôtres. Coquille corrige sans reformuler, sauf si vous activez le mode Reformulation.

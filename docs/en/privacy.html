@@ -19,7 +19,7 @@
 <header class="top wrap"><a class="brand" href="./">Coquille</a><a class="lang" href="../confidentialite.html" hreflang="fr" lang="fr">Français</a></header>
 <main class="wrap">
   <h1>Privacy policy</h1>
-  <p class="muted">Last updated: December 7, 2026 (version 1.2).</p>
+  <p class="muted">Last updated: December 9, 2026 (version 1.4).</p>
   <p>Coquille is a browser extension that corrects your texts with Gemini, Google's artificial intelligence. This page explains what data is processed, by whom, and why.</p>
 
   <h2>What Coquille does not do</h2>
@@ -31,6 +31,7 @@
 
   <h2>The texts you correct</h2>
   <p>When you click “Correct”, the text you entered is sent directly from your browser to Google's Gemini API (generativelanguage.googleapis.com), with your key. Right after the correction, the text and the list of corrections are sent the same way to get an explanation and a category for each rule.</p>
+  <p>To answer as fast as possible, Coquille may send the same request to several Gemini models at once (for example Gemini Flash-Lite 3.1 and 3.5), with the same key: it keeps the first answer and cancels the others. All these requests go to the same Google service, nowhere else.</p>
   <p>These requests are subject to the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a> and the <a href="https://policies.google.com/privacy">Google privacy policy</a>. On the free tier, Google may use the texts you send to improve its products: do not submit confidential texts.</p>
 
   <h2>Your API key</h2>
@@ -44,6 +45,7 @@
     <li><strong>My progress</strong>: the number of mistakes per day and per rule category, and for each category your five latest examples (the wrong word and its correction, never the whole text). Can be turned off in the settings, and reset from the “My progress” page.</li>
     <li><strong>The history</strong>: your last 20 corrections, original and corrected text. Can be turned off in the settings (which clears it), or cleared from the “My progress” page.</li>
     <li>Your choices in the settings and, when Google's free quota is reached, the time the wait ends, to show the countdown.</li>
+    <li><strong>The model ranking</strong>: the average response time of each Gemini model and any pauses (quota, outage), so the fastest one is asked first. No text, no personal data.</li>
   </ul>
   <p>Everything is deleted if you uninstall the extension.</p>
 

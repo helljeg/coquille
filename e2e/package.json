@@ -1,0 +1,1 @@
+{"name":"coquille-e2e","private":true,"description":"Tests de l extension dans les vrais navigateurs","dependencies":{"puppeteer-core":"^26.1.0","selenium-webdriver":"^4.54.0"}}

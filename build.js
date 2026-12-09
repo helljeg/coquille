@@ -14,7 +14,7 @@ if (manifest.includes("REMPLACER")) {
   process.exit(1);
 }
 const { version } = JSON.parse(manifest);
-const ignore = "test.js bench.js build.js README.md graphify-out docs publication dist";
+const ignore = "test.js bench.js bench-qualite.md e2e build.js README.md graphify-out docs publication dist";
 const run = (cmd) => execSync(cmd, { stdio: "inherit" }); // s'arrête à la première erreur
 
 run("node test.js");

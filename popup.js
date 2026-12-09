@@ -322,10 +322,13 @@ async function fix() {
   chrome.storage.session.remove("draftResult"); // si cette correction échoue, l'ancienne ne doit pas revenir
   try {
     const tone = rephrase ? ($("casual").checked ? "casual" : "pro") : null;
-    // Le texte s'écrit en direct, puis corrections et copie tout de suite ; les règles sont demandées dans la foulée,
+    // Réponse complète d'un coup, affichée en fondu ; corrections et copie tout de suite. Les règles sont demandées dans la foulée,
     // sans attendre le survol (en général prêtes avant qu'on y arrive). Un échec (quota, réseau) est traité au survol.
-    corrected = await correct(text, apiKey, (partial) => { $("output").textContent = partial.trimStart(); }, tone);
+    corrected = await correct(text, apiKey, tone);
     $("output").textContent = corrected;
+    $("output").classList.remove("arrive");
+    void $("output").offsetWidth; // relance le fondu à chaque correction
+    $("output").classList.add("arrive");
     const items = rephrase ? mergeClose(toChanges(diffWords(text, corrected))) : toChanges(diffWords(text, corrected));
     showReview(text, items, rephrase);
     // Long texte : la correction arrive sous le pli. On y descend, même quand elle est déjà copiée.

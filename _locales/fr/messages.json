@@ -153,6 +153,9 @@
   "errOther": { "message": "Erreur $1 : $2" },
   "errUnknown": { "message": "inconnue" },
   "errLanguage": { "message": "La reformulation a changé la langue du texte. Réessayez, ou passez en mode Correction." },
+  "errNetwork": { "message": "Impossible de joindre Gemini : vérifiez votre connexion, puis réessayez." },
+  "errTimeout": { "message": "Gemini met trop de temps à répondre. Réessayez dans un instant." },
+  "errOffline": { "message": "Pas de connexion Internet : Coquille a besoin du réseau pour corriger." },
   "errEmpty": { "message": "Gemini n'a pas renvoyé de texte (contenu bloqué ?)." },
   "noExplanation": { "message": "Pas d'explication pour cette correction." },
 

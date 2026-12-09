@@ -154,6 +154,9 @@
   "errUnknown": { "message": "unknown" },
   "errLanguage": { "message": "The rewrite changed the text's language. Try again, or switch to Correct mode." },
   "errEmpty": { "message": "Gemini returned no text (blocked content?)." },
+  "errNetwork": { "message": "Can't reach Gemini: check your connection, then try again." },
+  "errTimeout": { "message": "Gemini is taking too long to answer. Try again in a moment." },
+  "errOffline": { "message": "No Internet connection: Coquille needs the network to proofread." },
   "noExplanation": { "message": "No explanation for this correction." },
 
   "rule_pp_etre": { "message": "Past participle with être" },

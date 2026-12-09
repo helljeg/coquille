@@ -19,7 +19,7 @@
 <header class="top wrap"><a class="brand" href="./">Coquille</a><a class="lang" href="en/privacy.html" hreflang="en" lang="en">English</a></header>
 <main class="wrap">
   <h1>Politique de confidentialité</h1>
-  <p class="muted">Dernière mise à jour : 7 décembre 2026 (version 1.2).</p>
+  <p class="muted">Dernière mise à jour : 9 décembre 2026 (version 1.4).</p>
   <p>Coquille est une extension de navigateur qui corrige vos textes avec Gemini, l'intelligence artificielle de Google. Cette page explique quelles données sont traitées, par qui, et pourquoi.</p>
 
   <h2>Ce que Coquille ne fait pas</h2>
@@ -31,6 +31,7 @@
 
   <h2>Les textes que vous corrigez</h2>
   <p>Quand vous cliquez sur « Corriger », le texte saisi est envoyé directement de votre navigateur à l'API Gemini de Google (generativelanguage.googleapis.com), avec votre clé. Juste après la correction, le texte et la liste des corrections sont envoyés de la même façon pour obtenir l'explication de chaque règle et sa catégorie.</p>
+  <p>Pour répondre au plus vite, Coquille peut envoyer la même demande à plusieurs modèles Gemini en même temps (par exemple Gemini Flash-Lite 3.1 et 3.5), avec la même clé : elle garde la première réponse et annule les autres. Ces envois partent tous vers le même service de Google, rien d'autre.</p>
   <p>Ces envois sont soumis aux <a href="https://ai.google.dev/gemini-api/terms">conditions de l'API Gemini</a> et à la <a href="https://policies.google.com/privacy">politique de confidentialité de Google</a>. Sur l'offre gratuite, Google peut utiliser les textes envoyés pour améliorer ses produits : n'y soumettez pas de textes confidentiels.</p>
 
   <h2>Votre clé API</h2>
@@ -44,6 +45,7 @@
     <li><strong>Le bilan</strong> : le nombre de fautes par jour et par catégorie de règle, et pour chaque catégorie vos cinq derniers exemples (le mot fautif et sa correction, jamais le texte entier). Désactivable dans les paramètres, et remis à zéro depuis la page « Mon bilan ».</li>
     <li><strong>L'historique</strong> : vos 20 dernières corrections, texte d'origine et texte corrigé. Désactivable dans les paramètres (ce qui l'efface), ou effaçable depuis la page « Mon bilan ».</li>
     <li>Vos choix dans les paramètres, et, quand le quota gratuit de Google est atteint, l'heure de fin d'attente pour afficher le compte à rebours.</li>
+    <li><strong>Le classement des modèles</strong> : le temps de réponse moyen de chaque modèle Gemini et ses éventuelles pauses (quota, panne), pour interroger d'abord le plus rapide. Aucun texte, aucune donnée personnelle.</li>
   </ul>
   <p>Tout est supprimé si vous désinstallez l'extension.</p>
 
