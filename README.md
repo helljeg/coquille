@@ -55,7 +55,7 @@ La page « Mon bilan » compte les règles que vous enfreignez le plus souvent e
 
 - [Chrome](https://chromewebstore.google.com/detail/coquille/gnfhhnmhcdlfmkbkehofhcbcpdgebemc) (fonctionne aussi pour Brave, Opera et Vivaldi)
 - [Edge](https://microsoftedge.microsoft.com/addons/detail/coquille/fbjikpinhjoebollnfjdkgfkgdljedmm)
-- Firefox : bientôt, l'extension est en cours de validation.
+- [Firefox](https://addons.mozilla.org/firefox/addon/coquille/)
 
 Au premier lancement, un tutoriel pas à pas vous aide à créer votre clé Gemini gratuite sur Google AI Studio. Comptez deux minutes. Aucune carte bancaire n'est demandée.
 
